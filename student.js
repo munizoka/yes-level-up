@@ -1,4 +1,4 @@
-import {app,esc,message,btn,val,byId,codeCheck,normalizeCode,bankFor,FACES,safeFace,resultsFrom,isCorrect,answerLabel,cleanText,validText,rankHTML,podiumHTML,rewardHTML,comboHTML,choiceLabel,accuracyHTML,streakAt,shuffled,showError,connect,errBox,connectLabel} from './common.js?v=14';
+import {app,esc,message,btn,val,byId,codeCheck,normalizeCode,bankFor,FACES,safeFace,resultsFrom,isCorrect,answerLabel,cleanText,validText,rankHTML,podiumHTML,rewardHTML,comboHTML,choiceLabel,accuracyHTML,streakAt,shuffled,showError,connect,errBox,connectLabel} from './common.js?v=16';
 import {installSound,playSound,celebrateOnce} from "./fx.js?v=11";
 installSound();
 // Preserve the screen and ignore snapshots that do not change its content.
