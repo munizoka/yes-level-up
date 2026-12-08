@@ -141,3 +141,7 @@ body[data-role="teacher"] #error:empty{display:none}
 .board-progress .score-group{grid-column:3;justify-self:end}
 .board-foot [data-action="close"]{margin-left:auto}
 @media(max-width:550px){.board-progress{grid-template-columns:1fr auto}.board-challenge{grid-column:1;text-align:left}.board-progress .score-group{grid-column:2}}
+
+/* Student view: only show connection problems. */
+body[data-role="student"] .connection[hidden]{display:none!important}
+body[data-role="student"] #error:empty{display:none}
