@@ -1,0 +1,98 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "teachers": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": false
+      }
+    },
+    "teacherRooms": {
+      "$uid": {
+        ".read": "auth != null && root.child('teachers').child(auth.uid).val() == true && auth.uid == $uid",
+        "$code": {
+          ".write": "auth != null && root.child('teachers').child(auth.uid).val() == true && auth.uid == $uid && $code.matches(/^[A-Z2-9]{8}$/)",
+          ".validate": "newData.isNumber() && newData.val() > now && newData.val() <= now + 90000000"
+        }
+      }
+    },
+    "rooms": {
+      "$code": {
+        ".read": "auth != null && root.child('teachers').child(auth.uid).val() == true && data.child('owner').val() == auth.uid",
+        ".write": "auth != null && root.child('teachers').child(auth.uid).val() == true && $code.matches(/^[A-Z2-9]{8}$/) && ((data.exists() && data.child('owner').val() == auth.uid) || (!data.exists() && newData.child('owner').val() == auth.uid))",
+        ".validate": "newData.hasChildren(['owner','public']) && (!data.exists() || newData.child('owner').val() == data.child('owner').val())",
+        "owner": {
+          ".validate": "newData.isString() && newData.val() == auth.uid && (!data.exists() || newData.val() == data.val())"
+        },
+        "public": {
+          ".read": "auth != null && data.child('expiresAt').val() > now",
+          ".validate": "newData.hasChildren(['level','mode','status','current','total','expiresAt','createdAt'])",
+          "level": {
+            ".validate": "newData.val() == 'Finders 1'"
+          },
+          "mode": {
+            ".validate": "newData.val() == 'classic' || newData.val() == 'race'"
+          },
+          "status": {
+            ".validate": "newData.val() == 'lobby' || newData.val() == 'running' || newData.val() == 'finished'"
+          },
+          "current": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 11"
+          },
+          "total": {
+            ".validate": "newData.val() == 12"
+          },
+          "expiresAt": {
+            ".validate": "newData.isNumber() && ((!data.exists() && newData.val() > now && newData.val() <= now + 90000000) || (data.exists() && newData.val() == data.val()))"
+          },
+          "createdAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "startedAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "roster": {},
+          "scores": {},
+          "$other": {
+            ".validate": false
+          }
+        },
+        "requests": {
+          "$uid": {
+            ".read": "auth != null && auth.uid == $uid && auth.token.firebase.sign_in_provider == 'anonymous' && root.child('rooms').child($code).child('public').child('expiresAt').val() > now",
+            ".write": "auth != null && auth.uid == $uid && auth.token.firebase.sign_in_provider == 'anonymous' && root.child('rooms').child($code).child('public').child('expiresAt').val() > now && root.child('rooms').child($code).child('public').child('status').val() == 'lobby' && !data.exists() && newData.exists() && !root.child('rooms').child($code).child('public').child('roster').child($uid).exists()",
+            ".validate": "newData.hasChildren(['name','face'])",
+            "name": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 18"
+            },
+            "face": {
+              ".validate": "newData.val() == '🦊' || newData.val() == '🐼' || newData.val() == '🐱' || newData.val() == '🐸' || newData.val() == '🦄' || newData.val() == '🐙' || newData.val() == '🐯' || newData.val() == '🐨'"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "answers": {
+          "$uid": {
+            ".read": "auth != null && auth.uid == $uid && auth.token.firebase.sign_in_provider == 'anonymous' && root.child('rooms').child($code).child('public').child('expiresAt').val() > now",
+            "$q": {
+              ".write": "auth != null && auth.uid == $uid && auth.token.firebase.sign_in_provider == 'anonymous' && root.child('rooms').child($code).child('public').child('expiresAt').val() > now && root.child('rooms').child($code).child('public').child('status').val() == 'running' && root.child('rooms').child($code).child('public').child('roster').child($uid).exists() && root.child('rooms').child($code).child('public').child('roster').child($uid).child('status').val() != 'removed' && (root.child('rooms').child($code).child('public').child('mode').val() == 'race' || (($q == '0' && root.child('rooms').child($code).child('public').child('current').val() == 0) || ($q == '1' && root.child('rooms').child($code).child('public').child('current').val() == 1) || ($q == '2' && root.child('rooms').child($code).child('public').child('current').val() == 2) || ($q == '3' && root.child('rooms').child($code).child('public').child('current').val() == 3) || ($q == '4' && root.child('rooms').child($code).child('public').child('current').val() == 4) || ($q == '5' && root.child('rooms').child($code).child('public').child('current').val() == 5) || ($q == '6' && root.child('rooms').child($code).child('public').child('current').val() == 6) || ($q == '7' && root.child('rooms').child($code).child('public').child('current').val() == 7) || ($q == '8' && root.child('rooms').child($code).child('public').child('current').val() == 8) || ($q == '9' && root.child('rooms').child($code).child('public').child('current').val() == 9) || ($q == '10' && root.child('rooms').child($code).child('public').child('current').val() == 10) || ($q == '11' && root.child('rooms').child($code).child('public').child('current').val() == 11))) && !data.exists() && newData.exists()",
+              ".validate": "newData.isString() && (($q == '0' && (newData.val() == \"Red\" || newData.val() == \"Purple\" || newData.val() == \"Green\" || newData.val() == \"Yellow\")) || ($q == '1' && (newData.val() == \"10\" || newData.val() == \"17\" || newData.val() == \"12\" || newData.val() == \"20\")) || ($q == '2' && (newData.val() == \"Papaya\" || newData.val() == \"Grapes\" || newData.val() == \"Melon\" || newData.val() == \"Watermelon\")) || ($q == '3' && newData.val().matches(/^[A-Z]{6}$/)) || ($q == '4' && (newData.val() == \"Crayons\" || newData.val() == \"Spoons\" || newData.val() == \"Flowers\" || newData.val() == \"Grapes\")) || ($q == '5' && (newData.val() == \"have\" || newData.val() == \"meet\" || newData.val() == \"see a\" || newData.val() == \"are\")) || ($q == '6' && (newData.val() == \"aren’t\" || newData.val() == \"am not\" || newData.val() == \"isn’t\" || newData.val() == \"are\")) || ($q == '7' && (newData.val() == \"Where\" || newData.val() == \"How\" || newData.val() == \"What\" || newData.val() == \"Who\")) || ($q == '8' && (newData.val() == \"under\" || newData.val() == \"in\" || newData.val() == \"next to\" || newData.val() == \"on\")) || ($q == '9' && newData.val().matches(/^[A-Z]{5}$/)) || ($q == '10' && (newData.val() == \"Blue\" || newData.val() == \"Pink\" || newData.val() == \"Green\" || newData.val() == \"Another color\")) || ($q == '11' && (newData.val() == \"Pizza\" || newData.val() == \"Hamburger\" || newData.val() == \"Pasta\" || newData.val() == \"Something else\")))"
+            }
+          }
+        },
+        "presence": {
+          "$uid": {
+            ".write": "auth != null && auth.uid == $uid && auth.token.firebase.sign_in_provider == 'anonymous' && root.child('rooms').child($code).child('public').child('expiresAt').val() > now && root.child('rooms').child($code).child('public').child('roster').child($uid).exists() && root.child('rooms').child($code).child('public').child('roster').child($uid).child('status').val() != 'removed' && newData.isBoolean()",
+            ".validate": "newData.isBoolean()"
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}
