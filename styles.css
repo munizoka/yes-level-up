@@ -64,3 +64,16 @@ body.board-mode footer{display:none}
 .board-foot .connection{font-size:14px}
 @media(max-width:550px){.board-toolbar,.board-progress{gap:8px}.board .choice{font-size:19px;padding:12px 8px}.board-toolbar .btn{font-size:12px}}
 @media(min-width:900px) and (max-height:800px){.board-mode header{padding-top:6px;padding-bottom:6px}.board-question{padding:14px 24px;gap:10px}.board h1.board-prompt{font-size:clamp(28px,3vw,50px)}.board .visual{font-size:clamp(44px,7vh,80px)}.board .choice{min-height:72px;padding:12px}.board-next .btn{min-height:52px}.board .feedback{padding:8px 12px}}
+
+/* Open-answer challenges (Finders 2 and above). */
+.written-form{gap:12px}
+.written-form label{font-weight:800;color:#424242}
+.written-form input{font-size:clamp(18px,4vw,24px);min-height:56px;border-width:2px;padding:14px}
+.written-answer{background:#f8f8f8;border:2px solid #ddd;border-radius:14px;font-weight:750;font-size:clamp(20px,4vw,26px);padding:16px;text-align:center;overflow-wrap:anywhere}
+.written-answer.correct{background:#e5f8ec;border-color:#24a95d;color:#146b37}
+.written-answer.incorrect{background:#fff0f1;border-color:#ed2939;color:#9d1d29}
+.answer-pending button[data-action="submit-text"]:disabled,.answer-pending button[data-action="social-done"]:disabled,.answer-pending #answerText:disabled{opacity:1}
+.board .written-form label{font-size:clamp(18px,2vw,32px)}
+.board .written-form input,.board .written-answer{font-size:clamp(24px,3vw,48px);min-height:clamp(64px,10vh,100px);text-align:center}
+.board .written-form .btn,.board button[data-action="board-spoke"]{font-size:clamp(20px,2vw,32px);min-height:clamp(60px,8vh,90px)}
+.board-speech{font-size:clamp(18px,2vw,30px);text-align:center}

@@ -540,3 +540,387 @@ export const PACKS={
 };
 export const PACK_LABELS={"finders1-a":"Round A · Welcome back","finders1-b":"Round B · School & friends","finders1-c":"Round C · Everyday English","legacy":"Piloto original (compatibilidade)"};
 export const bankFor=pack=>PACKS[pack]||BANK;
+
+// Finders 2 — open responses, word building and oral participation.
+Object.assign(PACKS, {
+  "finders2-a": [
+    {
+      "type": "text",
+      "section": "Warm up",
+      "skill": "Spelling",
+      "visual": "🔤",
+      "prompt": "Write the English word for the color AZUL.",
+      "answer": "blue",
+      "aliases": []
+    },
+    {
+      "type": "text",
+      "section": "Warm up",
+      "skill": "Numbers",
+      "visual": "🔢",
+      "prompt": "Write the number 25 in English.",
+      "answer": "twenty-five",
+      "aliases": [
+        "twenty five"
+      ]
+    },
+    {
+      "type": "letters",
+      "section": "Word scramble",
+      "skill": "School objects",
+      "visual": "📏",
+      "prompt": "Unscramble the word!",
+      "answer": "RULER",
+      "letters": [
+        "R",
+        "U",
+        "L",
+        "E",
+        "R"
+      ]
+    },
+    {
+      "type": "text",
+      "section": "Write it!",
+      "skill": "School objects",
+      "visual": "✂️",
+      "prompt": "What are these? Write the word in English.",
+      "answer": "scissors",
+      "aliases": [
+        "a pair of scissors"
+      ]
+    },
+    {
+      "type": "text",
+      "section": "Write it!",
+      "skill": "Feelings",
+      "visual": "😊",
+      "prompt": "Complete: Mia is ___ today. (feliz)",
+      "answer": "happy",
+      "aliases": []
+    },
+    {
+      "type": "text",
+      "section": "Write it!",
+      "skill": "Months",
+      "visual": "📅",
+      "prompt": "What month comes after May?",
+      "answer": "June",
+      "aliases": []
+    },
+    {
+      "type": "text",
+      "section": "Write it!",
+      "skill": "Have / need",
+      "visual": "🎒",
+      "prompt": "Complete: I ___ a new backpack. (tenho)",
+      "answer": "have",
+      "aliases": []
+    },
+    {
+      "type": "text",
+      "section": "Write it!",
+      "skill": "Have / need",
+      "visual": "✏️",
+      "prompt": "Complete: I don't have a pencil. I ___ one. (preciso de)",
+      "answer": "need",
+      "aliases": []
+    },
+    {
+      "type": "text",
+      "section": "Write it!",
+      "skill": "Questions",
+      "visual": "🎂",
+      "prompt": "Complete: ___ is your birthday? It's in July.",
+      "answer": "When",
+      "aliases": []
+    },
+    {
+      "type": "text",
+      "section": "Sentence builder",
+      "skill": "Word order",
+      "visual": "💬",
+      "prompt": "Put the words in order: is / name / My / Max.",
+      "answer": "My name is Max",
+      "aliases": [
+        "My name's Max"
+      ]
+    },
+    {
+      "type": "social",
+      "section": "Meet the team",
+      "skill": "Speaking",
+      "visual": "👋",
+      "prompt": "Introduce yourself to a classmate.",
+      "tip": "Say: My name is… Nice to meet you!"
+    },
+    {
+      "type": "social",
+      "section": "Meet the team",
+      "skill": "Speaking",
+      "visual": "🎂",
+      "prompt": "When is your birthday?",
+      "tip": "Tell a classmate the month. Ask them the same question."
+    }
+  ],
+  "finders2-b": [
+    {
+      "type": "text",
+      "section": "Warm up",
+      "skill": "Feelings",
+      "visual": "😢",
+      "prompt": "Write the English word for TRISTE.",
+      "answer": "sad",
+      "aliases": []
+    },
+    {
+      "type": "text",
+      "section": "Warm up",
+      "skill": "Months",
+      "visual": "🎄",
+      "prompt": "What month is Christmas in?",
+      "answer": "December",
+      "aliases": [
+        "in December",
+        "it's in December",
+        "it is in December"
+      ]
+    },
+    {
+      "type": "letters",
+      "section": "Word scramble",
+      "skill": "Family",
+      "visual": "👧",
+      "prompt": "Unscramble: a female sibling.",
+      "answer": "SISTER",
+      "letters": [
+        "S",
+        "I",
+        "S",
+        "T",
+        "E",
+        "R"
+      ]
+    },
+    {
+      "type": "text",
+      "section": "Write it!",
+      "skill": "Family",
+      "visual": "👨‍👩‍👧‍👦",
+      "prompt": "Complete: My mother's mother is my ___.",
+      "answer": "grandmother",
+      "aliases": [
+        "grandma",
+        "grandmum"
+      ]
+    },
+    {
+      "type": "text",
+      "section": "Write it!",
+      "skill": "Likes",
+      "visual": "⚽",
+      "prompt": "Complete: I ___ playing soccer! (adoro)",
+      "answer": "love",
+      "aliases": []
+    },
+    {
+      "type": "text",
+      "section": "Write it!",
+      "skill": "Dislikes",
+      "visual": "🎮",
+      "prompt": "Complete: I ___ like playing video games. (não gosto)",
+      "answer": "don't",
+      "aliases": [
+        "do not"
+      ]
+    },
+    {
+      "type": "text",
+      "section": "Sentence builder",
+      "skill": "Have",
+      "visual": "🚲",
+      "prompt": "Put the words in order: bike / I / a / have.",
+      "answer": "I have a bike",
+      "aliases": []
+    },
+    {
+      "type": "text",
+      "section": "Read & answer",
+      "skill": "Reading",
+      "visual": "🎸",
+      "prompt": "Nina has a brother called Ben. He plays guitar. What is her brother's name?",
+      "answer": "Ben",
+      "aliases": [
+        "his name is Ben",
+        "it's Ben",
+        "it is Ben"
+      ]
+    },
+    {
+      "type": "text",
+      "section": "Read & answer",
+      "skill": "Reading",
+      "visual": "🍕",
+      "prompt": "Leo's favorite food is pizza and his favorite drink is orange juice. What's his favorite drink?",
+      "answer": "orange juice",
+      "aliases": [
+        "it's orange juice",
+        "it is orange juice"
+      ]
+    },
+    {
+      "type": "text",
+      "section": "Write it!",
+      "skill": "Questions",
+      "visual": "🎂",
+      "prompt": "Complete: ___ old are you? I'm ten years old.",
+      "answer": "How",
+      "aliases": []
+    },
+    {
+      "type": "social",
+      "section": "Meet the team",
+      "skill": "Speaking",
+      "visual": "🎵",
+      "prompt": "What do you love doing?",
+      "tip": "Tell your group: I love playing… / I love listening to…"
+    },
+    {
+      "type": "social",
+      "section": "Meet the team",
+      "skill": "Speaking",
+      "visual": "🐶",
+      "prompt": "Ask a classmate about pets.",
+      "tip": "Ask: Do you have a pet? Answer: Yes, I do. / No, I don't."
+    }
+  ],
+  "finders2-c": [
+    {
+      "type": "text",
+      "section": "Warm up",
+      "skill": "Places",
+      "visual": "🛒",
+      "prompt": "Write the English word for SUPERMERCADO.",
+      "answer": "supermarket",
+      "aliases": []
+    },
+    {
+      "type": "text",
+      "section": "Warm up",
+      "skill": "Places",
+      "visual": "🏫",
+      "prompt": "What place do students go to for lessons? Write the English word for ESCOLA.",
+      "answer": "school",
+      "aliases": [
+        "a school"
+      ]
+    },
+    {
+      "type": "letters",
+      "section": "Word scramble",
+      "skill": "School objects",
+      "visual": "📓",
+      "prompt": "Unscramble the word!",
+      "answer": "NOTEBOOK",
+      "letters": [
+        "N",
+        "O",
+        "T",
+        "E",
+        "B",
+        "O",
+        "O",
+        "K"
+      ]
+    },
+    {
+      "type": "text",
+      "section": "Write it!",
+      "skill": "School objects",
+      "visual": "🖊️",
+      "prompt": "What is this? Write one word in English.",
+      "answer": "pen",
+      "aliases": [
+        "a pen"
+      ]
+    },
+    {
+      "type": "text",
+      "section": "Write it!",
+      "skill": "Prepositions",
+      "visual": "🏫 🌳",
+      "prompt": "Complete: The park is ___ the school. (ao lado de)",
+      "answer": "next to",
+      "aliases": []
+    },
+    {
+      "type": "text",
+      "section": "Write it!",
+      "skill": "Questions",
+      "visual": "🗺️",
+      "prompt": "Complete: ___ is the mall? It's near the park.",
+      "answer": "Where",
+      "aliases": []
+    },
+    {
+      "type": "text",
+      "section": "Write it!",
+      "skill": "Food",
+      "visual": "🍔",
+      "prompt": "What is this? Write the English word.",
+      "answer": "hamburger",
+      "aliases": [
+        "burger",
+        "a hamburger",
+        "a burger"
+      ]
+    },
+    {
+      "type": "text",
+      "section": "Write it!",
+      "skill": "Drinks",
+      "visual": "🍍 🧃",
+      "prompt": "Write in English: SUCO DE ABACAXI.",
+      "answer": "pineapple juice",
+      "aliases": []
+    },
+    {
+      "type": "text",
+      "section": "Write it!",
+      "skill": "Demonstratives",
+      "visual": "🚲",
+      "prompt": "Complete: Is ___ your bike over there? (aquela)",
+      "answer": "that",
+      "aliases": []
+    },
+    {
+      "type": "text",
+      "section": "Sentence builder",
+      "skill": "Word order",
+      "visual": "📚",
+      "prompt": "Put the words in order: need / two / I / notebooks.",
+      "answer": "I need two notebooks",
+      "aliases": []
+    },
+    {
+      "type": "social",
+      "section": "Meet the team",
+      "skill": "Speaking",
+      "visual": "🍴",
+      "prompt": "What's your favorite food?",
+      "tip": "Tell a classmate: My favorite food is…"
+    },
+    {
+      "type": "social",
+      "section": "Meet the team",
+      "skill": "Speaking",
+      "visual": "🏙️",
+      "prompt": "Where do you like going with your family?",
+      "tip": "Say: I like going to… Then ask a friend."
+    }
+  ]
+});
+Object.assign(PACK_LABELS, {"finders2-a":"Round A · Back to school","finders2-b":"Round B · Friends & family","finders2-c":"Round C · Around town"});
+export const LEVEL_NAMES=['Finders 1','Finders 2'];
+export const levelForPack=pack=>pack?.startsWith('finders2-')?'Finders 2':'Finders 1';
+export const packsFor=level=>Object.entries(PACK_LABELS).filter(([id])=>levelForPack(id)===level);
