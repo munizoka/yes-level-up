@@ -1,4 +1,7 @@
-import {app,esc,render,message,btn,val,byId,codeCheck,normalizeCode,bankFor,FACES,safeFace,resultsFrom,rankHTML,shuffled,showError,connect,errBox,connectLabel} from './common.js?v=4';
+import {app,esc,message,btn,val,byId,codeCheck,normalizeCode,bankFor,FACES,safeFace,resultsFrom,rankHTML,shuffled,showError,connect,errBox,connectLabel} from './common.js?v=4';
+// Preserve the screen and ignore snapshots that do not change its content.
+let lastHTML=null,lastScreen=null;
+function render(h){let screen=app.firstElementChild;if(screen!==lastScreen||!screen?.classList.contains('screen')){app.innerHTML='<div class="screen"></div>';screen=app.firstElementChild;lastHTML=null}if(h!==lastHTML){screen.innerHTML=h;lastHTML=h}lastScreen=screen;}
 let reviewing=false;
 const bank=()=>bankFor(pub?.pack);
 let F,me,code='',pub=null,own={},joined=false,request=null,face=FACES[0],draft='',online=false,unsubs=[],generation=0,roundKey=-1,roundOptions=[],roundLetters=[],tiles=[],busy=false,presenceStarted=false,submitting=null;
@@ -20,6 +23,7 @@ async function openRoom(c){reviewing=false;if(!codeCheck(c))throw Error('Digite 
  }catch(e){if(token===generation){exit('Não foi possível entrar nesta sala.');console.warn(e.code)}}}
 function waiting(){let player=pub.roster?.[me.uid];render('<section class="card hero" style="text-align:center"><div class="eyebrow">Waiting room</div><div class="visual">'+safeFace(player?.face||face)+'</div><h2>'+esc(player?.name||'Aguardando aprovação')+'</h2><p class="muted">O professor iniciará a partida.</p></section><section class="card stack"><h3>Jogadores</h3>'+rankHTML(pub.roster,pub.scores,me.uid)+connectLabel+btn('exit','Sair da sala',true)+'</section>');setConnection()}
 function draw(){if(!pub||!code)return;if(pub.roster?.[me.uid]?.status==='removed'){exit('Você foi removido da sala.');return}if(!joined){if(pub.status!=='lobby'){exit('A partida já começou.');return}setup();return}if(pub.status==='lobby'||!pub.roster?.[me.uid]){if(pub.status!=='lobby'&&!pub.roster?.[me.uid]){exit('Sua entrada não foi concluída.');return}waiting();return}
+ if(submitting!==null)return; // Wait for the write acknowledgement before advancing.
  if(pub.status==='finished'){finished();return}
  if(pub.mode==='race'){let next=bank().findIndex((_,i)=>own[i]===undefined);if(next===-1){finished(true);return}play(next)}
  else play(pub.current)
@@ -30,8 +34,26 @@ function play(i){if(!Number.isInteger(i)||i<0||i>=bank().length)return;let q=ban
  let last=pub.mode==='race'&&i>0&&own[i-1]!==undefined?bank()[i-1]:null;let raceFeedback=last?'<div class="feedback '+(last.type==='social'?'neutral':own[i-1]===last.answer?'':'error')+'">'+(last.type==='social'?esc(last.tip):own[i-1]===last.answer?'🎉 Great job!':'💛 Previous answer: '+esc(last.answer))+'</div>':'';let info=answered?'<div class="feedback '+(q.type==='social'?'neutral':own[i]===q.answer?'':'error')+'"><strong>'+(q.type==='social'?esc(q.tip):own[i]===q.answer?'🎉 Great job!':'💛 Keep going! Answer: '+esc(q.answer))+'</strong></div><p class="muted" style="text-align:center">Aguardando o próximo desafio do professor.</p>':busy?'<p class="muted">Enviando resposta…</p>':'';
  render('<div class="stack"><div class="row between"><span class="pill">'+esc(q.section)+'</span><span class="score">⚡ '+resultsFrom(own,bank()).points+' XP</span></div><div class="progress"><div style="width:'+((i+1)/bank().length*100)+'%"></div></div><div class="row between muted small"><span>Challenge '+(i+1)+' / '+bank().length+'</span><span>'+safeFace(player?.face)+' '+esc(player?.name)+'</span></div><section class="card stack"><div class="question"><p class="eyebrow">'+esc(q.type==='social'?'No wrong answers!':q.skill)+'</p><div class="visual">'+q.visual+'</div><h2 class="prompt">'+esc(q.prompt)+'</h2></div>'+raceFeedback+opts+info+errBox+connectLabel+'</section>'+btn('exit','Sair da sala',true)+'</div>');setConnection()}
 function finished(waiting=false){if(reviewing){review();return}let calc=resultsFrom(own,bank());render('<div class="stack"><section class="card hero" style="text-align:center"><div class="eyebrow">'+(waiting?'You finished!':'Game complete')+'</div><div class="visual">🏆</div><h2>Well done, '+esc(pub.roster?.[me.uid]?.name||'Player')+'!</h2><h1 class="accent">'+calc.points+' <small style="font-size:.4em">XP</small></h1><p class="muted">'+(waiting?'Aguardando o professor finalizar a partida.':'Every little step counts.')+'</p></section><div class="stats"><div class="stat"><b>'+calc.correct+'/'+bank().filter(q=>q.type!=='social').length+'</b><span class="small muted">Acertos</span></div><div class="stat"><b>'+calc.best+'</b><span class="small muted">Melhor combo</span></div><div class="stat"><b>'+calc.answered+'/'+bank().length+'</b><span class="small muted">Desafios</span></div></div><section class="card stack"><h2>Leaderboard</h2>'+rankHTML(pub.roster,pub.scores,me.uid)+connectLabel+'</section>'+btn('review','Ver revisão das respostas')+btn('exit','Sair da sala',true)+'</div>');setConnection()}
-function review(){render('<div class="stack"><section class="card stack"><h2>Let’s review!</h2><p class="muted">Confira as suas respostas e aprenda com cada desafio.</p>'+bank().map((q,i)=>{let a=own[i];let status=a===undefined?'—':q.type==='social'?'💬':a===q.answer?'✅':'💡';return '<div class="mod-player"><strong>'+status+' '+(i+1)+'. '+esc(q.prompt)+'</strong><div class="small muted">'+esc(q.skill)+'</div><div>Sua resposta: '+esc(a??'Sem resposta')+'</div>'+(q.type==='social'?'<div class="small muted">'+esc(q.tip)+'</div>':'<div class="small">Resposta correta: <strong>'+esc(q.answer)+'</strong></div>')+'</div>'}).join('')+'</section>'+btn('results','Voltar ao resultado',true)+'</div>')}
-async function answer(v){if(busy||!online||own[roundKey]!==undefined)return;let i=roundKey,token=generation;busy=true;submitting=i;play(i);try{await F.set(path('answers/'+me.uid+'/'+i),v)}catch(e){if(token===generation){busy=false;submitting=null;draw();showError(e)}return}if(token!==generation)return;busy=false;submitting=null;draw()}
+function review(){render('<div class="stack"><section class="card stack"><h2>Let’s review!</h2><p class="muted">Confira as suas respostas e aprenda com cada desafio.</p>'+bank().map((q,i)=>{let a=own[i];let status=a===undefined?'—':q.type==='social'?'💬':a===q.answer?'✅':'💡';return '<div class="mod-player'+(a!==undefined&&q.type!=='social'&&a!==q.answer?' review-wrong':'')+'"><strong>'+status+' '+(i+1)+'. '+esc(q.prompt)+'</strong><div class="small muted">'+esc(q.skill)+'</div><div>Sua resposta: '+esc(a??'Sem resposta')+'</div>'+(q.type==='social'?'<div class="small muted">'+esc(q.tip)+'</div>':'<div class="small">Resposta correta: <strong>'+esc(q.answer)+'</strong></div>')+'</div>'}).join('')+'</section>'+btn('results','Voltar ao resultado',true)+'</div>')}
+async function answer(v){
+ if(busy||!online||own[roundKey]!==undefined)return;
+ const i=roundKey,token=generation;
+ busy=true;submitting=i;
+ // Lock inputs without rebuilding the question or changing its layout.
+ const screen=app.firstElementChild;screen?.classList.add('answer-pending');
+ const locked=[...app.querySelectorAll('[data-choice],[data-letter],[data-slot],[data-action="check"]')].filter(b=>!b.disabled);
+ locked.forEach(b=>b.disabled=true);
+ try{
+  await F.set(path('answers/'+me.uid+'/'+i),v);
+ }catch(e){
+  if(token!==generation)return;
+  busy=false;submitting=null;screen?.classList.remove('answer-pending');
+  locked.forEach(b=>b.disabled=false);draw();showError(e);return;
+ }
+ if(token!==generation)return;
+ own[i]=v;busy=false;submitting=null;screen?.classList.remove('answer-pending');
+ draw();
+}
 app.addEventListener('input',e=>{if(e.target.id==='nickname')draft=e.target.value;if(e.target.id==='code')initialCode=normalizeCode(e.target.value)});
 app.addEventListener('submit',async e=>{e.preventDefault();try{if(e.target.id==='codeForm')await openRoom(normalizeCode(val('code')));if(e.target.id==='joinForm'){if(busy)return;draft=val('nickname');if(!draft||draft.length>18)throw Error('Escolha um apelido de até 18 caracteres.');busy=true;setup();let token=generation;await F.set(path('requests/'+me.uid),{name:draft,face});if(token!==generation)return;joined=true;request={name:draft,face};busy=false;draw()}}catch(e){busy=false;showError(e)}});
 app.addEventListener('click',async e=>{let b=e.target.closest('button');if(!b||b.disabled)return;let d=b.dataset;try{if(d.avatar!=null){face=FACES[+d.avatar];setup();return}if(d.choice!=null){await answer(roundOptions[+d.choice]);return}if(d.letter!=null){if(!tiles.includes(+d.letter))tiles.push(+d.letter);play(roundKey);return}if(d.slot!=null){tiles.splice(+d.slot,1);play(roundKey);return}switch(d.action){case'review':reviewing=true;review();break;case'results':reviewing=false;draw();break;case'home':entry();break;case'exit':if(confirm('Sair da partida?'))exit();break;case'check':if(tiles.length===bank()[roundKey].answer.length)await answer(tiles.map(k=>roundLetters[k]).join(''));break}}catch(e){showError(e)}});
