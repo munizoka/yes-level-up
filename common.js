@@ -1,5 +1,5 @@
 import { firebaseConfig } from './firebase-config.js';
-import { BANK, FACES, PACKS, PACK_LABELS, bankFor, LEVEL_NAMES, packsFor, levelForPack } from './questions.js?v=7';
+import { BANK, FACES, PACKS, PACK_LABELS, bankFor, LEVEL_NAMES, packsFor, levelForPack } from './questions.js?v=8';
 export {BANK,FACES,PACKS,PACK_LABELS,bankFor,LEVEL_NAMES,packsFor,levelForPack};
 export const app=document.getElementById('app');
 export const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

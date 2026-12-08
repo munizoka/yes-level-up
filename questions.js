@@ -50,7 +50,7 @@ export const PACKS={
       "section": "Picture match",
       "skill": "Fruit",
       "visual": "🍽️",
-      "prompt": "What's the English word for MAMÃO?",
+      "prompt": "Which fruit is orange inside and has many small black seeds?",
       "options": [
         "Melon",
         "Watermelon",
@@ -237,7 +237,7 @@ export const PACKS={
       "section": "Picture match",
       "skill": "At the table",
       "visual": "🍽️",
-      "prompt": "What's the English word for GARFO?",
+      "prompt": "Which object has four points and helps you eat food?",
       "options": [
         "A spoon",
         "A fork",
@@ -251,7 +251,7 @@ export const PACKS={
       "section": "Word rush",
       "skill": "School objects",
       "visual": "📚",
-      "prompt": "Build the English word for BORRACHA.",
+      "prompt": "Build the word! It removes pencil marks.",
       "answer": "ERASER",
       "letters": [
         "R",
@@ -428,7 +428,7 @@ export const PACKS={
       "section": "Word rush",
       "skill": "School objects",
       "visual": "📚",
-      "prompt": "Build the English word for COLA.",
+      "prompt": "Build the word! It sticks paper together.",
       "answer": "GLUE",
       "letters": [
         "E",
@@ -484,7 +484,7 @@ export const PACKS={
       "section": "Picture match",
       "skill": "Vocabulary",
       "visual": "🍽️",
-      "prompt": "What's the English word for GUARDANAPO?",
+      "prompt": "What do you use to wipe your mouth at the table?",
       "options": [
         "A napkin",
         "A pencil",
@@ -547,9 +547,9 @@ Object.assign(PACKS, {
     {
       "type": "text",
       "section": "Warm up",
-      "skill": "Spelling",
-      "visual": "🔤",
-      "prompt": "Write the English word for the color AZUL.",
+      "skill": "Colors",
+      "visual": "🟦",
+      "prompt": "What color is it? Write the word.",
       "answer": "blue",
       "aliases": []
     },
@@ -595,7 +595,7 @@ Object.assign(PACKS, {
       "section": "Write it!",
       "skill": "Feelings",
       "visual": "😊",
-      "prompt": "Complete: Mia is ___ today. (feliz)",
+      "prompt": "Mia is smiling. She is ___ today.",
       "answer": "happy",
       "aliases": []
     },
@@ -613,7 +613,7 @@ Object.assign(PACKS, {
       "section": "Write it!",
       "skill": "Have / need",
       "visual": "🎒",
-      "prompt": "Complete: I ___ a new backpack. (tenho)",
+      "prompt": "Which verb means 'own'? I ___ a new backpack.",
       "answer": "have",
       "aliases": []
     },
@@ -622,7 +622,7 @@ Object.assign(PACKS, {
       "section": "Write it!",
       "skill": "Have / need",
       "visual": "✏️",
-      "prompt": "Complete: I don't have a pencil. I ___ one. (preciso de)",
+      "prompt": "I must write, but I don't have a pencil. I ___ one.",
       "answer": "need",
       "aliases": []
     },
@@ -669,7 +669,7 @@ Object.assign(PACKS, {
       "section": "Warm up",
       "skill": "Feelings",
       "visual": "😢",
-      "prompt": "Write the English word for TRISTE.",
+      "prompt": "How does this person feel? Write one word.",
       "answer": "sad",
       "aliases": []
     },
@@ -719,7 +719,7 @@ Object.assign(PACKS, {
       "section": "Write it!",
       "skill": "Likes",
       "visual": "⚽",
-      "prompt": "Complete: I ___ playing soccer! (adoro)",
+      "prompt": "Soccer is my favorite sport. I ___ playing soccer!",
       "answer": "love",
       "aliases": []
     },
@@ -728,7 +728,7 @@ Object.assign(PACKS, {
       "section": "Write it!",
       "skill": "Dislikes",
       "visual": "🎮",
-      "prompt": "Complete: I ___ like playing video games. (não gosto)",
+      "prompt": "Video games are boring to me. I ___ like playing them.",
       "answer": "don't",
       "aliases": [
         "do not"
@@ -800,7 +800,7 @@ Object.assign(PACKS, {
       "section": "Warm up",
       "skill": "Places",
       "visual": "🛒",
-      "prompt": "Write the English word for SUPERMERCADO.",
+      "prompt": "Where can you buy food and groceries? Write one word.",
       "answer": "supermarket",
       "aliases": []
     },
@@ -809,7 +809,7 @@ Object.assign(PACKS, {
       "section": "Warm up",
       "skill": "Places",
       "visual": "🏫",
-      "prompt": "What place do students go to for lessons? Write the English word for ESCOLA.",
+      "prompt": "Where do students go for lessons? Write one word.",
       "answer": "school",
       "aliases": [
         "a school"
@@ -849,7 +849,7 @@ Object.assign(PACKS, {
       "section": "Write it!",
       "skill": "Prepositions",
       "visual": "🏫 🌳",
-      "prompt": "Complete: The park is ___ the school. (ao lado de)",
+      "prompt": "The park and the school are side by side. The park is ___ the school.",
       "answer": "next to",
       "aliases": []
     },
@@ -880,7 +880,7 @@ Object.assign(PACKS, {
       "section": "Write it!",
       "skill": "Drinks",
       "visual": "🍍 🧃",
-      "prompt": "Write in English: SUCO DE ABACAXI.",
+      "prompt": "What drink is made from this fruit? Write its name.",
       "answer": "pineapple juice",
       "aliases": []
     },
@@ -889,7 +889,7 @@ Object.assign(PACKS, {
       "section": "Write it!",
       "skill": "Demonstratives",
       "visual": "🚲",
-      "prompt": "Complete: Is ___ your bike over there? (aquela)",
+      "prompt": "Is ___ your bike over there, far from us?",
       "answer": "that",
       "aliases": []
     },
@@ -927,9 +927,9 @@ Object.assign(PACKS, {
     {
       "type": "choice",
       "section": "Warm up",
-      "skill": "Spelling",
-      "visual": "🔤",
-      "prompt": "What's the English word for AZUL?",
+      "skill": "Colors",
+      "visual": "🟦",
+      "prompt": "What color is it?",
       "options": [
         "Blue",
         "Red",
@@ -985,7 +985,7 @@ Object.assign(PACKS, {
       "section": "Choose the answer",
       "skill": "Feelings",
       "visual": "😊",
-      "prompt": "Complete: Mia is ___ today. (feliz)",
+      "prompt": "Mia is smiling. She is ___ today.",
       "options": [
         "happy",
         "sad",
@@ -1013,7 +1013,7 @@ Object.assign(PACKS, {
       "section": "Choose the answer",
       "skill": "Have / need",
       "visual": "🎒",
-      "prompt": "Complete: I ___ a new backpack. (tenho)",
+      "prompt": "Which verb means 'own'? I ___ a new backpack.",
       "options": [
         "have",
         "need",
@@ -1027,7 +1027,7 @@ Object.assign(PACKS, {
       "section": "Choose the answer",
       "skill": "Have / need",
       "visual": "✏️",
-      "prompt": "Complete: I don't have a pencil. I ___ one. (preciso de)",
+      "prompt": "I must write, but I don't have a pencil. I ___ one.",
       "options": [
         "need",
         "have",
@@ -1099,7 +1099,7 @@ Object.assign(PACKS, {
       "section": "Warm up",
       "skill": "Feelings",
       "visual": "😢",
-      "prompt": "What's the English word for TRISTE?",
+      "prompt": "How does this person feel?",
       "options": [
         "sad",
         "happy",
@@ -1127,7 +1127,7 @@ Object.assign(PACKS, {
       "section": "Word check",
       "skill": "Family",
       "visual": "👧",
-      "prompt": "Which word means IRMÃ?",
+      "prompt": "My parents have another daughter. She is my ___.",
       "options": [
         "SISTER",
         "BROTHER",
@@ -1155,7 +1155,7 @@ Object.assign(PACKS, {
       "section": "Choose the answer",
       "skill": "Likes",
       "visual": "⚽",
-      "prompt": "Complete: I ___ playing soccer! (adoro)",
+      "prompt": "Soccer is my favorite sport. I ___ playing soccer!",
       "options": [
         "love",
         "need",
@@ -1169,7 +1169,7 @@ Object.assign(PACKS, {
       "section": "Choose the answer",
       "skill": "Dislikes",
       "visual": "🎮",
-      "prompt": "Complete: I ___ like playing video games. (não gosto)",
+      "prompt": "Video games are boring to me. I ___ like playing them.",
       "options": [
         "don't",
         "doesn't",
@@ -1269,7 +1269,7 @@ Object.assign(PACKS, {
       "section": "Warm up",
       "skill": "Places",
       "visual": "🛒",
-      "prompt": "What's the English word for SUPERMERCADO?",
+      "prompt": "Where can you buy food and groceries?",
       "options": [
         "supermarket",
         "mall",
@@ -1325,7 +1325,7 @@ Object.assign(PACKS, {
       "section": "Choose the answer",
       "skill": "Prepositions",
       "visual": "🏫 🌳",
-      "prompt": "Complete: The park is ___ the school. (ao lado de)",
+      "prompt": "The park and the school are side by side. The park is ___ the school.",
       "options": [
         "next to",
         "on",
@@ -1367,7 +1367,7 @@ Object.assign(PACKS, {
       "section": "Choose the answer",
       "skill": "Drinks",
       "visual": "🍍 🧃",
-      "prompt": "What's the English for SUCO DE ABACAXI?",
+      "prompt": "What drink is made from this fruit?",
       "options": [
         "pineapple juice",
         "orange juice",
@@ -1381,7 +1381,7 @@ Object.assign(PACKS, {
       "section": "Choose the answer",
       "skill": "Demonstratives",
       "visual": "🚲",
-      "prompt": "Complete: Is ___ your bike over there? (aquela)",
+      "prompt": "Is ___ your bike over there, far from us?",
       "options": [
         "that",
         "this",
@@ -1395,7 +1395,7 @@ Object.assign(PACKS, {
       "section": "Final challenge",
       "skill": "Word order",
       "visual": "📚",
-      "prompt": "Which sentence means “Eu preciso de dois cadernos”?",
+      "prompt": "Which sentence is in the correct order?",
       "options": [
         "I need two notebooks",
         "I two need notebooks",
