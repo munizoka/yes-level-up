@@ -1,5 +1,5 @@
 import { firebaseConfig } from './firebase-config.js';
-import { BANK, FACES, PACKS, PACK_LABELS, bankFor, LEVEL_NAMES, packsFor, levelForPack } from './questions.js?v=16';
+import { BANK, FACES, PACKS, PACK_LABELS, bankFor, LEVEL_NAMES, packsFor, levelForPack } from './questions.js?v=17';
 export {BANK,FACES,PACKS,PACK_LABELS,bankFor,LEVEL_NAMES,packsFor,levelForPack};
 export const app=document.getElementById('app');
 export const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -14,6 +14,7 @@ export const normalizeCode=s=>s.toUpperCase().replace(/[^A-Z2-9]/g,'').slice(0,8
 export const cleanText=s=>String(s??'').replace(/\s+/g,' ').trim();
 export const normalizeText=s=>cleanText(s).normalize('NFKC').replace(/[’‘]/g,"'").toLowerCase().replace(/[.!?]+$/,'').trim();
 export const isCorrect=(q,v)=>q.type==='text'?v!==undefined&&[q.answer,...(q.aliases||[])].some(a=>normalizeText(a)===normalizeText(v)):v===q.answer;
+export const writingHint=q=>q.hint?'<div class="writing-hint" id="writingHint"><span class="writing-hint-label">Hint</span><span>'+esc(q.hint)+'</span>'+(q.pattern?'<strong class="writing-pattern" aria-label="Spelling clue">'+esc(q.pattern)+'</strong>':'')+'</div>':'';
 export const answerLabel=(q,a)=>q.type==='social'&&!q.options&&a==='Done'?'Participou':a;
 export const validText=v=>typeof v==='string'&&cleanText(v).length>0&&v.length<=80;
 export const resultsFrom=(answers,bank=BANK)=>{let points=0,correct=0,streak=0,best=0,answered=0;for(let i=0;i<bank.length;i++){const a=answers?.[i];if(a===undefined){streak=0;continue}answered++;if(bank[i].type==='social')continue;if(isCorrect(bank[i],a)){streak++;best=Math.max(best,streak);correct++;points+=100+Math.min(50,(streak-1)*10)}else streak=0}return {points,correct,best,answered}};

@@ -1,5 +1,5 @@
-import {app,esc,render,message,btn,val,byId,codeCheck,bankFor,PACK_LABELS,LEVEL_NAMES,packsFor,levelForPack,isCorrect,safeFace,resultsFrom,rankHTML,podiumHTML,streakAt,rankings,showError,connect,statusLabel,errBox,connectLabel} from './common.js?v=16';
-import {BoardGame,boardHTML,activePlayers,pendingRequests,canStartBoard,isBoardRoom,shatterBoardCard} from './board.js?v=16';
+import {app,esc,render,message,btn,val,byId,codeCheck,bankFor,PACK_LABELS,LEVEL_NAMES,packsFor,levelForPack,isCorrect,safeFace,resultsFrom,rankHTML,podiumHTML,streakAt,rankings,showError,connect,statusLabel,errBox,connectLabel} from './common.js?v=17';
+import {BoardGame,boardHTML,activePlayers,pendingRequests,canStartBoard,isBoardRoom,shatterBoardCard} from './board.js?v=17';
 import {installSound,playSound,celebrateOnce} from "./fx.js?v=11";
 installSound();
 const bank=()=>bankFor(room?.public?.pack);
