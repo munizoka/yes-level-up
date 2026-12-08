@@ -1,9 +1,9 @@
-# YES! Level Up — Finders 1 e Finders 2 v0.6
+# YES! Level Up — Finders 1 e Finders 2 v0.7
 
 ## O que está pronto
 - Duas páginas: `index.html` (aluno) e `professor.html` (professor).
 - Finders 1: três rodadas novas (36 desafios no total), cada uma com 10 questões objetivas e 2 quebra-gelos. O piloto original permanece disponível para compatibilidade.
-- Finders 2: três rodadas novas com respostas escritas, palavras embaralhadas e conversação; sem múltipla escolha. Correção de texto ignora capitalização, espaços e pontuação final, com variantes explícitas quando apropriado.
+- Finders 2: três rodadas com quatro alternativas por desafio, incluindo dois quebra-gelos de conversação sem nota. Os próximos níveis até Connect 2 seguirão esse formato. As salas antigas continuam usando a versão anterior.
 - Revisão individual e resumo da turma ao concluir cada rodada.
 - Para liberar as novas rodadas, publique o arquivo atualizado `database.rules.json` no Realtime Database; as salas antigas continuam válidas.
 - Classic: professor controla a rodada. Race: cada aluno avança sozinho.

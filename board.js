@@ -1,4 +1,4 @@
-import {esc,bankFor,shuffled,resultsFrom,PACK_LABELS,isCorrect,answerLabel,validText,cleanText} from './common.js?v=6';
+import {esc,bankFor,shuffled,resultsFrom,PACK_LABELS,isCorrect,answerLabel,validText,cleanText} from './common.js?v=7';
 
 // No student data or extra database schema: only temporary class answers in this tab.
 export function activePlayers(room){return Object.values(room?.public?.roster||{}).filter(p=>p.status!=='removed')}

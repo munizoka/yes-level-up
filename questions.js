@@ -921,6 +921,520 @@ Object.assign(PACKS, {
   ]
 });
 Object.assign(PACK_LABELS, {"finders2-a":"Round A · Back to school","finders2-b":"Round B · Friends & family","finders2-c":"Round C · Around town"});
+// Multiple choice: Finders 2 through Connect 2 (new rounds). Legacy packs remain for rooms already created.
+Object.assign(PACKS, {
+  "finders2-a-mc": [
+    {
+      "type": "choice",
+      "section": "Warm up",
+      "skill": "Spelling",
+      "visual": "🔤",
+      "prompt": "What's the English word for AZUL?",
+      "options": [
+        "Blue",
+        "Red",
+        "Yellow",
+        "Green"
+      ],
+      "answer": "Blue"
+    },
+    {
+      "type": "choice",
+      "section": "Warm up",
+      "skill": "Numbers",
+      "visual": "🔢",
+      "prompt": "Which is number 25 in English?",
+      "options": [
+        "Twenty-five",
+        "Twenty-two",
+        "Fifteen",
+        "Fifty-two"
+      ],
+      "answer": "Twenty-five"
+    },
+    {
+      "type": "choice",
+      "section": "Word check",
+      "skill": "School objects",
+      "visual": "📏",
+      "prompt": "Which spelling is correct?",
+      "options": [
+        "RULER",
+        "RULLER",
+        "RULOR",
+        "RULRE"
+      ],
+      "answer": "RULER"
+    },
+    {
+      "type": "choice",
+      "section": "Choose the answer",
+      "skill": "School objects",
+      "visual": "✂️",
+      "prompt": "What are these?",
+      "options": [
+        "Scissors",
+        "Rulers",
+        "Pencils",
+        "Notebooks"
+      ],
+      "answer": "Scissors"
+    },
+    {
+      "type": "choice",
+      "section": "Choose the answer",
+      "skill": "Feelings",
+      "visual": "😊",
+      "prompt": "Complete: Mia is ___ today. (feliz)",
+      "options": [
+        "happy",
+        "sad",
+        "angry",
+        "tired"
+      ],
+      "answer": "happy"
+    },
+    {
+      "type": "choice",
+      "section": "Choose the answer",
+      "skill": "Months",
+      "visual": "📅",
+      "prompt": "What month comes after May?",
+      "options": [
+        "June",
+        "May",
+        "July",
+        "April"
+      ],
+      "answer": "June"
+    },
+    {
+      "type": "choice",
+      "section": "Choose the answer",
+      "skill": "Have / need",
+      "visual": "🎒",
+      "prompt": "Complete: I ___ a new backpack. (tenho)",
+      "options": [
+        "have",
+        "need",
+        "love",
+        "want"
+      ],
+      "answer": "have"
+    },
+    {
+      "type": "choice",
+      "section": "Choose the answer",
+      "skill": "Have / need",
+      "visual": "✏️",
+      "prompt": "Complete: I don't have a pencil. I ___ one. (preciso de)",
+      "options": [
+        "need",
+        "have",
+        "like",
+        "love"
+      ],
+      "answer": "need"
+    },
+    {
+      "type": "choice",
+      "section": "Choose the answer",
+      "skill": "Questions",
+      "visual": "🎂",
+      "prompt": "Complete: ___ is your birthday? It's in July.",
+      "options": [
+        "When",
+        "Where",
+        "What",
+        "How"
+      ],
+      "answer": "When"
+    },
+    {
+      "type": "choice",
+      "section": "Final challenge",
+      "skill": "Word order",
+      "visual": "💬",
+      "prompt": "Which sentence is in the correct order?",
+      "options": [
+        "My name is Max",
+        "Name my is Max",
+        "Is my Max name",
+        "My Max name is"
+      ],
+      "answer": "My name is Max"
+    },
+    {
+      "type": "social",
+      "section": "Meet the team",
+      "skill": "Speaking",
+      "visual": "👋",
+      "prompt": "Which question would you like to ask a new friend?",
+      "options": [
+        "What's your name?",
+        "How are you?",
+        "What's your favorite color?",
+        "What's your favorite food?"
+      ],
+      "tip": "Ask your chosen question aloud. Then introduce yourself!"
+    },
+    {
+      "type": "social",
+      "section": "Meet the team",
+      "skill": "Speaking",
+      "visual": "🎂",
+      "prompt": "What's your favorite month?",
+      "options": [
+        "January",
+        "June",
+        "December",
+        "Another month"
+      ],
+      "tip": "Say: My favorite month is… Then ask a classmate."
+    }
+  ],
+  "finders2-b-mc": [
+    {
+      "type": "choice",
+      "section": "Warm up",
+      "skill": "Feelings",
+      "visual": "😢",
+      "prompt": "What's the English word for TRISTE?",
+      "options": [
+        "sad",
+        "happy",
+        "tired",
+        "angry"
+      ],
+      "answer": "sad"
+    },
+    {
+      "type": "choice",
+      "section": "Warm up",
+      "skill": "Months",
+      "visual": "🎄",
+      "prompt": "What month is Christmas in?",
+      "options": [
+        "December",
+        "June",
+        "January",
+        "October"
+      ],
+      "answer": "December"
+    },
+    {
+      "type": "choice",
+      "section": "Word check",
+      "skill": "Family",
+      "visual": "👧",
+      "prompt": "Which word means IRMÃ?",
+      "options": [
+        "SISTER",
+        "BROTHER",
+        "MOTHER",
+        "COUSIN"
+      ],
+      "answer": "SISTER"
+    },
+    {
+      "type": "choice",
+      "section": "Choose the answer",
+      "skill": "Family",
+      "visual": "👨‍👩‍👧‍👦",
+      "prompt": "Complete: My mother's mother is my ___.",
+      "options": [
+        "grandmother",
+        "mother",
+        "sister",
+        "aunt"
+      ],
+      "answer": "grandmother"
+    },
+    {
+      "type": "choice",
+      "section": "Choose the answer",
+      "skill": "Likes",
+      "visual": "⚽",
+      "prompt": "Complete: I ___ playing soccer! (adoro)",
+      "options": [
+        "love",
+        "need",
+        "have",
+        "hate"
+      ],
+      "answer": "love"
+    },
+    {
+      "type": "choice",
+      "section": "Choose the answer",
+      "skill": "Dislikes",
+      "visual": "🎮",
+      "prompt": "Complete: I ___ like playing video games. (não gosto)",
+      "options": [
+        "don't",
+        "doesn't",
+        "am not",
+        "isn't"
+      ],
+      "answer": "don't"
+    },
+    {
+      "type": "choice",
+      "section": "Sentence builder",
+      "skill": "Have",
+      "visual": "🚲",
+      "prompt": "Which sentence is in the correct order?",
+      "options": [
+        "I have a bike",
+        "Have I bike a",
+        "I a bike have",
+        "Bike I have a"
+      ],
+      "answer": "I have a bike"
+    },
+    {
+      "type": "choice",
+      "section": "Read & answer",
+      "skill": "Reading",
+      "visual": "🎸",
+      "prompt": "Nina has a brother called Ben. He plays guitar. What is her brother's name?",
+      "options": [
+        "Ben",
+        "Leo",
+        "Max",
+        "Tom"
+      ],
+      "answer": "Ben"
+    },
+    {
+      "type": "choice",
+      "section": "Read & answer",
+      "skill": "Reading",
+      "visual": "🍕",
+      "prompt": "Leo's favorite food is pizza and his favorite drink is orange juice. What's his favorite drink?",
+      "options": [
+        "orange juice",
+        "apple juice",
+        "milk",
+        "water"
+      ],
+      "answer": "orange juice"
+    },
+    {
+      "type": "choice",
+      "section": "Final challenge",
+      "skill": "Questions",
+      "visual": "🎂",
+      "prompt": "Complete: ___ old are you? I'm ten years old.",
+      "options": [
+        "How",
+        "Where",
+        "Who",
+        "When"
+      ],
+      "answer": "How"
+    },
+    {
+      "type": "social",
+      "section": "Meet the team",
+      "skill": "Speaking",
+      "visual": "🎵",
+      "prompt": "What do you love doing?",
+      "options": [
+        "Playing soccer",
+        "Listening to music",
+        "Drawing",
+        "Something else"
+      ],
+      "tip": "Tell your group: I love playing… / I love listening to…"
+    },
+    {
+      "type": "social",
+      "section": "Meet the team",
+      "skill": "Speaking",
+      "visual": "🐶",
+      "prompt": "Do you have a pet?",
+      "options": [
+        "Yes, I do",
+        "No, I don't",
+        "I'd like one",
+        "I prefer not to say"
+      ],
+      "tip": "Ask: Do you have a pet? Answer: Yes, I do. / No, I don't."
+    }
+  ],
+  "finders2-c-mc": [
+    {
+      "type": "choice",
+      "section": "Warm up",
+      "skill": "Places",
+      "visual": "🛒",
+      "prompt": "What's the English word for SUPERMERCADO?",
+      "options": [
+        "supermarket",
+        "mall",
+        "school",
+        "park"
+      ],
+      "answer": "supermarket"
+    },
+    {
+      "type": "choice",
+      "section": "Warm up",
+      "skill": "Places",
+      "visual": "🏫",
+      "prompt": "Where do students go for lessons?",
+      "options": [
+        "school",
+        "park",
+        "supermarket",
+        "restaurant"
+      ],
+      "answer": "school"
+    },
+    {
+      "type": "choice",
+      "section": "Word check",
+      "skill": "School objects",
+      "visual": "📓",
+      "prompt": "Which spelling is correct?",
+      "options": [
+        "NOTEBOOK",
+        "NOTBOOK",
+        "NOTEBOCK",
+        "NOTEBOK"
+      ],
+      "answer": "NOTEBOOK"
+    },
+    {
+      "type": "choice",
+      "section": "Choose the answer",
+      "skill": "School objects",
+      "visual": "🖊️",
+      "prompt": "What is this?",
+      "options": [
+        "pen",
+        "pencil",
+        "ruler",
+        "eraser"
+      ],
+      "answer": "pen"
+    },
+    {
+      "type": "choice",
+      "section": "Choose the answer",
+      "skill": "Prepositions",
+      "visual": "🏫 🌳",
+      "prompt": "Complete: The park is ___ the school. (ao lado de)",
+      "options": [
+        "next to",
+        "on",
+        "under",
+        "in"
+      ],
+      "answer": "next to"
+    },
+    {
+      "type": "choice",
+      "section": "Choose the answer",
+      "skill": "Questions",
+      "visual": "🗺️",
+      "prompt": "Complete: ___ is the mall? It's near the park.",
+      "options": [
+        "Where",
+        "When",
+        "Who",
+        "How"
+      ],
+      "answer": "Where"
+    },
+    {
+      "type": "choice",
+      "section": "Choose the answer",
+      "skill": "Food",
+      "visual": "🍔",
+      "prompt": "What is this?",
+      "options": [
+        "hamburger",
+        "pizza",
+        "sandwich",
+        "salad"
+      ],
+      "answer": "hamburger"
+    },
+    {
+      "type": "choice",
+      "section": "Choose the answer",
+      "skill": "Drinks",
+      "visual": "🍍 🧃",
+      "prompt": "What's the English for SUCO DE ABACAXI?",
+      "options": [
+        "pineapple juice",
+        "orange juice",
+        "apple juice",
+        "grape juice"
+      ],
+      "answer": "pineapple juice"
+    },
+    {
+      "type": "choice",
+      "section": "Choose the answer",
+      "skill": "Demonstratives",
+      "visual": "🚲",
+      "prompt": "Complete: Is ___ your bike over there? (aquela)",
+      "options": [
+        "that",
+        "this",
+        "these",
+        "those"
+      ],
+      "answer": "that"
+    },
+    {
+      "type": "choice",
+      "section": "Final challenge",
+      "skill": "Word order",
+      "visual": "📚",
+      "prompt": "Which sentence means “Eu preciso de dois cadernos”?",
+      "options": [
+        "I need two notebooks",
+        "I two need notebooks",
+        "Need I notebooks two",
+        "I need notebooks two"
+      ],
+      "answer": "I need two notebooks"
+    },
+    {
+      "type": "social",
+      "section": "Meet the team",
+      "skill": "Speaking",
+      "visual": "🍴",
+      "prompt": "What's your favorite food?",
+      "options": [
+        "Pizza",
+        "Hamburger",
+        "Pasta",
+        "Something else"
+      ],
+      "tip": "Tell a classmate: My favorite food is…"
+    },
+    {
+      "type": "social",
+      "section": "Meet the team",
+      "skill": "Speaking",
+      "visual": "🏙️",
+      "prompt": "Where do you like going with your family?",
+      "options": [
+        "The park",
+        "The mall",
+        "The beach",
+        "Somewhere else"
+      ],
+      "tip": "Say: I like going to… Then ask a friend."
+    }
+  ]
+});
+Object.assign(PACK_LABELS, {"finders2-a-mc":"Round A · Back to school","finders2-b-mc":"Round B · Friends & family","finders2-c-mc":"Round C · Around town"});
 export const LEVEL_NAMES=['Finders 1','Finders 2'];
 export const levelForPack=pack=>pack?.startsWith('finders2-')?'Finders 2':'Finders 1';
-export const packsFor=level=>Object.entries(PACK_LABELS).filter(([id])=>levelForPack(id)===level);
+export const packsFor=level=>Object.entries(PACK_LABELS).filter(([id])=>levelForPack(id)===level&&(!id.startsWith('finders2-')||id.endsWith('-mc')));
