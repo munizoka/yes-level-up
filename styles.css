@@ -145,3 +145,16 @@ body[data-role="teacher"] #error:empty{display:none}
 /* Student view: only show connection problems. */
 body[data-role="student"] .connection[hidden]{display:none!important}
 body[data-role="student"] #error:empty{display:none}
+
+/* Time's up: split the actual question into two complementary shards. */
+body.board-mode{overflow-x:hidden}
+.board-shattering{position:relative;background:transparent!important;border-color:transparent!important;box-shadow:none!important;pointer-events:none}
+.board-shattering > :not(.board-shards){visibility:hidden}
+.board-shards{position:absolute;inset:-1px;pointer-events:none;z-index:5}
+.board-shard{position:absolute;inset:0;width:100%;height:100%;margin:0;pointer-events:none;transform-origin:50% 50%;will-change:transform,opacity}
+.board-shard-left{clip-path:polygon(0 0,50% 0,48% 16%,52% 31%,48% 46%,51% 61%,47% 77%,50% 100%,0 100%);animation:board-break-left .76s cubic-bezier(.2,.65,.35,1) both}
+.board-shard-right{clip-path:polygon(50% 0,100% 0,100% 100%,50% 100%,47% 77%,51% 61%,48% 46%,52% 31%,48% 16%);animation:board-break-right .76s cubic-bezier(.2,.65,.35,1) both}
+@keyframes board-break-left{0%,10%{transform:translate(0,0) rotate(0);opacity:1}27%{transform:translate(-10px,0) rotate(-1deg);opacity:1}100%{transform:translate(-65px,38px) rotate(-6deg);opacity:0}}
+@keyframes board-break-right{0%,10%{transform:translate(0,0) rotate(0);opacity:1}27%{transform:translate(10px,0) rotate(1deg);opacity:1}100%{transform:translate(65px,38px) rotate(6deg);opacity:0}}
+.board-arrival{animation:board-arrive .28s ease-out both}
+@keyframes board-arrive{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}

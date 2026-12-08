@@ -1,9 +1,10 @@
 import {app,esc,render,message,btn,val,byId,codeCheck,bankFor,PACK_LABELS,LEVEL_NAMES,packsFor,levelForPack,isCorrect,safeFace,resultsFrom,rankHTML,podiumHTML,streakAt,rankings,showError,connect,statusLabel,errBox,connectLabel} from './common.js?v=14';
-import {BoardGame,boardHTML,activePlayers,pendingRequests,canStartBoard,isBoardRoom} from './board.js?v=14';
+import {BoardGame,boardHTML,activePlayers,pendingRequests,canStartBoard,isBoardRoom,shatterBoardCard} from './board.js?v=15';
 import {installSound,playSound,celebrateOnce} from "./fx.js?v=11";
 installSound();
 const bank=()=>bankFor(room?.public?.pack);
 let boardGame=null,boardBusy=false,boardLastHTML=null,boardTimerInterval=null,lastTickKey=null,lastTickSecond=null,roomLastHTML=null;
+let boardTimeout=null,boardTimeoutError=null;
 function getBoard(){if(!boardGame||boardGame.key!=='yesBoard:'+me.uid+':'+code||boardGame.pack!==(room?.public?.pack||'legacy'))boardGame=new BoardGame(me.uid,code,room?.public?.pack);return boardGame}
 function stopBoardTimer(){if(boardTimerInterval!==null){clearInterval(boardTimerInterval);boardTimerInterval=null}}
 function updateBoardTimer(){
@@ -17,12 +18,54 @@ function updateBoardTimer(){
  el.dataset.state=state;el.style.setProperty('--remaining',seconds/(g.clock?.duration||30)*100+'%');
  if(pause){pause.textContent=paused?'Resume':'Pause';pause.disabled=seconds===0;pause.setAttribute('aria-pressed',String(paused))}
  const key=g.key+':'+g.index; if(key!==lastTickKey){lastTickKey=key;lastTickSecond=seconds}
- else if(seconds!==lastTickSecond){if(!paused&&!answered&&seconds<lastTickSecond){if(seconds===0)playSound('timeup');else if(seconds<=5)playSound('tick')}lastTickSecond=seconds}
- if(answered||seconds===0||paused)stopBoardTimer();else if(boardTimerInterval===null)boardTimerInterval=setInterval(updateBoardTimer,200)
+ else if(seconds!==lastTickSecond){if(!paused&&!answered&&seconds<lastTickSecond){if(seconds>0&&seconds<=5)playSound('tick')}lastTickSecond=seconds}
+ if(!answered&&seconds===0){stopBoardTimer();if(online&&!boardBusy&&boardTimeoutError!==key)beginBoardTimeout(g);else if(!online&&!boardBusy&&!app.querySelector('[data-action="board-next"]'))showBoard();return}
+ if(answered||paused)stopBoardTimer();else if(boardTimerInterval===null)boardTimerInterval=setInterval(updateBoardTimer,200)
+}
+function cancelBoardTimeout(){
+ const t=boardTimeout;if(!t)return;boardTimeout=null;clearTimeout(t.timer);t.effect.cleanup();boardBusy=false;
+}
+function sameBoardTimeout(t){return boardTimeout===t&&code===t.code&&boardGame===t.game&&room?.public?.status==='running'&&room.public.current===t.index&&isBoardRoom(room,t.game.marked)}
+function beginBoardTimeout(g){
+ if(boardBusy||!online||!g.expired()||!room||room.public.status!=='running'||room.public.current!==g.index)return;
+ stopBoardTimer();boardBusy=true;playSound('timeup');
+ const card=app.querySelector('.board-question');const t={code,game:g,index:g.index,card,effect:shatterBoardCard(card),timer:null};
+ boardTimeout=t;t.timer=setTimeout(()=>advanceExpiredBoard(t),t.effect.duration);
+}
+async function advanceExpiredBoard(t){
+ if(!sameBoardTimeout(t)){if(boardTimeout===t)cancelBoardTimeout();return}
+ if(!online){cancelBoardTimeout();showBoard();return}
+ try{
+  // Transaction prevents duplicate advancement even if another tab advanced the room.
+  const result=await F.runTransaction(path('public'),pub=>{
+   if(!pub||pub.status!=='running'||pub.current!==t.index)return;
+   return {...pub,...(t.index===t.game.bank.length-1?{status:'finished'}:{current:t.index+1})};
+  },{applyLocally:false});
+  if(!sameBoardTimeout(t))return;
+  const pub=result.snapshot.val();
+  if(pub&&(pub.status!=='running'||pub.current!==t.index)){room={...room,public:pub};renderRoom();return}
+  throw Error('Não foi possível avançar. Tente continuar novamente.');
+ }catch(e){
+  if(!sameBoardTimeout(t))return;
+  boardTimeoutError=t.game.key+':'+t.index;cancelBoardTimeout();showBoard();showError(e);
+ }
 }
 function boardAnswerFeedback(g){const q=g.bank[g.index];playSound(q.type==='social'?'social':isCorrect(q,g.answers[g.index])?streakAt(g.answers,g.bank,g.index)>=3?'combo':'correct':'wrong')}
-function endPresentation(){stopBoardTimer();if(reconcileTimer!==null){clearTimeout(reconcileTimer);reconcileTimer=null}document.body.classList.remove('board-mode');boardLastHTML=null;roomLastHTML=null;lastTickKey=null;lastTickSecond=null;boardGame=null;boardBusy=false}
-function showBoard(){const g=getBoard();if(!g.marked)g.activate();document.body.classList.add('board-mode');const html=boardHTML(g,room.public,online,boardBusy);if(html!==boardLastHTML||!app.querySelector('.board')){render(html);boardLastHTML=html}const field=byId('boardAnswer');if(field&&field.value!==g.draft)field.value=g.draft;updateBoardTimer();if(room.public.status==='finished')celebrateOnce('board:'+code)}
+function endPresentation(){cancelBoardTimeout();boardTimeoutError=null;stopBoardTimer();if(reconcileTimer!==null){clearTimeout(reconcileTimer);reconcileTimer=null}document.body.classList.remove('board-mode');boardLastHTML=null;roomLastHTML=null;lastTickKey=null;lastTickSecond=null;boardGame=null;boardBusy=false}
+function showBoard(){
+ const g=getBoard();let arriving=false;
+ if(boardTimeout){
+  if(sameBoardTimeout(boardTimeout))return;
+  arriving=boardTimeout.code===code&&room.public.status==='running'&&room.public.current!==boardTimeout.index;
+  cancelBoardTimeout();boardTimeoutError=null;
+ }
+ if(!g.marked)g.activate();document.body.classList.add('board-mode');
+ const html=boardHTML(g,room.public,online,boardBusy);
+ if(html!==boardLastHTML||!app.querySelector('.board')){render(html);boardLastHTML=html}
+ if(arriving)app.querySelector('.board-question')?.classList.add('board-arrival');
+ const field=byId('boardAnswer');if(field&&field.value!==g.draft)field.value=g.draft;
+ updateBoardTimer();if(room.public.status==='finished')celebrateOnce('board:'+code)
+}
 async function startGame(){
  if(!room||room.public.status!=='lobby'||boardBusy)return;
  if(!online)throw Error('Aguarde a conexão com o Firebase.');
@@ -41,7 +84,7 @@ async function startGame(){
 }
 async function boardNext(){
  if(!room||!isBoardRoom(room,getBoard().marked)||boardBusy||!online||room.public.status!=='running')return;
- const g=getBoard();g.round(room.public.current);if(!g.answered())return;
+ const g=getBoard();g.round(room.public.current);if(g.expired()){boardTimeoutError=null;beginBoardTimeout(g);return}if(!g.answered())return;
  const c=code,i=room.public.current;boardBusy=true;showBoard();
  try{await F.update(path('public'),i===bank().length-1?{status:'finished'}:{current:i+1})}finally{if(code===c){boardBusy=false;if(room)renderRoom()}}
 }
@@ -80,7 +123,7 @@ async function reconcile(){
  if(!Object.keys(updates).length)return;syncing=true;let ok=false;try{await F.update(path(),updates);ok=true}finally{syncing=false;if(ok&&room)scheduleReconcile()}
 }
 function renderRoom(){
- if(!room)return;if(isBoardRoom(room,getBoard().marked)){showBoard();return}stopBoardTimer();document.body.classList.remove('board-mode');boardLastHTML=null;const pub=room.public,roster=pub.roster||{},requests=room.requests||{},scores=pub.scores||{},active=Object.entries(roster).filter(([,p])=>p.status!=='removed'),pending=Object.values(roster).filter(p=>p.status==='pending').length;
+ if(!room)return;if(isBoardRoom(room,getBoard().marked)){showBoard();return}cancelBoardTimeout();stopBoardTimer();document.body.classList.remove('board-mode');boardLastHTML=null;const pub=room.public,roster=pub.roster||{},requests=room.requests||{},scores=pub.scores||{},active=Object.entries(roster).filter(([,p])=>p.status!=='removed'),pending=Object.values(roster).filter(p=>p.status==='pending').length;
  const link=new URL('index.html',location.href);link.searchParams.set('room',code);
  let moderation=Object.entries(requests).filter(([id])=>roster[id]?.status!=='removed').map(([uid,p])=>{let r=roster[uid];return '<div class="mod-player"><div class="row between"><div class="row"><span class="mod-face">'+safeFace(p.face)+'</span><div><span class="muted small">Apelido recebido · privado</span><div class="raw-name">'+esc(p.name)+'</div></div></div><span class="pill mod-'+(r?.status||'pending')+'">'+esc(({approved:'Aprovado',masked:'Ocultado',renamed:'Renomeado',pending:'Pendente'})[r?.status]||'Pendente')+'</span></div><div class="public-name"><span class="muted small">Visível aos alunos</span><strong>'+esc(r?.name||'Aguardando…')+'</strong></div><div class="muted small">'+(room.presence?.[uid]?'● Conectado':'○ Offline')+' · '+(scores[uid]?.answered||0)+'/'+bank().length+' respostas</div><div class="mod-actions"><button class="btn secondary slim" data-mod="approve" data-uid="'+uid+'">Aprovar</button><button class="btn secondary slim" data-mod="mask" data-uid="'+uid+'">Ocultar</button><button class="btn secondary slim" data-mod="rename" data-uid="'+uid+'">Renomear</button><button class="btn secondary slim danger-text" data-mod="remove" data-uid="'+uid+'">Remover</button></div></div>'}).join('');
  let answered=active.filter(([uid])=>room.answers?.[uid]?.[pub.current]!==undefined).length;
@@ -100,7 +143,7 @@ async function moderate(uid,action){
 async function close(){if(!room||!confirm('Excluir definitivamente os dados desta partida?'))return;const c=code,g=boardGame;await F.update(F.ref(F.db),{['rooms/'+c]:null,['teacherRooms/'+me.uid+'/'+c]:null});g?.clear();await dashboard()}
 app.addEventListener('change',e=>{if(e.target.id==='level'){const select=byId('pack');if(select)select.innerHTML=packsFor(e.target.value).map(([id,label])=>'<option value="'+id+'">'+esc(label)+'</option>').join('')}});
 app.addEventListener('input',e=>{if(e.target.id==='boardAnswer'&&room&&isBoardRoom(room,getBoard().marked))getBoard().draft=e.target.value});
-app.addEventListener('submit',async e=>{if(e.target.id==='board-answer-form'){e.preventDefault();if(!boardBusy&&room&&room.public.status==='running'&&isBoardRoom(room,getBoard().marked)){const g=getBoard();g.round(room.public.current);if(g.text(val('boardAnswer'))){boardAnswerFeedback(g);showBoard();}else showError(Error('Digite uma resposta de até 80 caracteres.'))}return}if(e.target.id!=='loginForm')return;e.preventDefault();if(loginBusy)return;loginBusy=true;try{await F.signInWithEmailAndPassword(F.a,val('email'),byId('password').value)}catch(e){showError(e)}finally{loginBusy=false}});
+app.addEventListener('submit',async e=>{if(e.target.id==='board-answer-form'){e.preventDefault();if(!boardBusy&&room&&room.public.status==='running'&&isBoardRoom(room,getBoard().marked)){const g=getBoard();g.round(room.public.current);if(g.expired()){updateBoardTimer();return}if(g.text(val('boardAnswer'))){boardAnswerFeedback(g);showBoard();}else showError(Error('Digite uma resposta de até 80 caracteres.'))}return}if(e.target.id!=='loginForm')return;e.preventDefault();if(loginBusy)return;loginBusy=true;try{await F.signInWithEmailAndPassword(F.a,val('email'),byId('password').value)}catch(e){showError(e)}finally{loginBusy=false}});
 app.addEventListener('click',async e=>{let b=e.target.closest('button');if(!b||b.disabled)return;try{if(b.dataset.boardChoice!=null||b.dataset.boardLetter!=null||b.dataset.boardSlot!=null){if(boardBusy||!room||room.public.status!=='running'||!isBoardRoom(room,getBoard().marked))return;const g=getBoard();g.round(room.public.current);if(b.dataset.boardChoice!=null){if(g.choose(Number(b.dataset.boardChoice)))boardAnswerFeedback(g)}else if(b.dataset.boardLetter!=null)g.letter(Number(b.dataset.boardLetter));else g.remove(Number(b.dataset.boardSlot));showBoard();return}if(b.dataset.open){openRoom(b.dataset.open);return}if(b.dataset.mod){await moderate(b.dataset.uid,b.dataset.mod);return}switch(b.dataset.action){case'logout':if(listener){listener();listener=null}await F.signOut(F.a);break;case'dashboard':await dashboard();break;case'create':b.disabled=true;try{await create()}finally{b.disabled=false}break;case'copy':{let link=new URL('index.html',location.href);link.searchParams.set('room',code);try{await navigator.clipboard.writeText(link.href);b.textContent='Link copiado!'}catch{prompt('Copie o link:',link.href)}break}case'start':await startGame();break;case'board-check':if(!boardBusy&&room&&isBoardRoom(room,getBoard().marked)&&room.public.status==='running'){const g=getBoard();g.round(room.public.current);if(g.check())boardAnswerFeedback(g);showBoard()}break;case'board-spoke':if(!boardBusy&&room&&isBoardRoom(room,getBoard().marked)&&room.public.status==='running'){const g=getBoard();g.round(room.public.current);if(g.spoke())boardAnswerFeedback(g);showBoard()}break;case'board-pause':case'board-add':case'board-reset':{if(room?.public?.status==='running'&&isBoardRoom(room,getBoard().marked)&&!boardBusy){const g=getBoard();g.round(room.public.current);if(b.dataset.action==='board-pause')g.togglePause();else if(b.dataset.action==='board-add')g.addTime();else g.resetClock();updateBoardTimer()}break}case'board-next':await boardNext();break;case'board-fullscreen':await boardFullscreen();break;case'next':if(room.public.current>=bank().length-1)await F.update(path('public'),{status:'finished'});else await F.update(path('public'),{current:room.public.current+1});break;case'finish':await F.update(path('public'),{status:'finished'});break;case'close':await close();break}}catch(e){showError(e)}});
 document.addEventListener('keydown',e=>{if(e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.target?.closest('input,textarea,select,[contenteditable]')||!document.body.classList.contains('board-mode')||room?.public?.status!=='running'||boardBusy)return;let key=e.key.toLowerCase();if((key==='enter'||key===' ')&&e.target?.closest('button'))return;let button=key==='enter'?app.querySelector('[data-action="board-next"]'):key===' '?byId('boardPause'):/^[a-d]$/.test(key)?app.querySelector('[data-board-choice="'+(key.charCodeAt(0)-97)+'"]'):null;if(button&&!button.disabled){e.preventDefault();button.click()}});
-(async()=>{try{F=await connect();if(!F)return;await F.setPersistence(F.a,F.browserSessionPersistence);F.onValue(F.ref(F.db,'.info/connected'),s=>{online=!!s.val();setConnection();if(room&&document.body.classList.contains('board-mode'))renderRoom();if(online&&room)scheduleReconcile()});F.onAuthStateChanged(F.a,async user=>{try{if(!user||user.isAnonymous){me=null;login();return}let ok=(await F.get(F.ref(F.db,'teachers/'+user.uid))).val();if(ok!==true){await F.signOut(F.a);login();showError(Error('Conta sem permissão de professor.'));return}me=user;let saved=sessionStorage.getItem('yesTeacherRoom');if(saved&&codeCheck(saved))openRoom(saved);else await dashboard()}catch(e){showError(e)}})}catch(e){showError(e)}})();
+(async()=>{try{F=await connect();if(!F)return;await F.setPersistence(F.a,F.browserSessionPersistence);F.onValue(F.ref(F.db,'.info/connected'),s=>{online=!!s.val();setConnection();if(!online&&boardTimeout){boardTimeout.effect.cleanup();if(boardTimeout.card)boardTimeout.card.inert=true}if(room&&document.body.classList.contains('board-mode'))renderRoom();if(online&&room)scheduleReconcile()});F.onAuthStateChanged(F.a,async user=>{try{if(!user||user.isAnonymous){me=null;login();return}let ok=(await F.get(F.ref(F.db,'teachers/'+user.uid))).val();if(ok!==true){await F.signOut(F.a);login();showError(Error('Conta sem permissão de professor.'));return}me=user;let saved=sessionStorage.getItem('yesTeacherRoom');if(saved&&codeCheck(saved))openRoom(saved);else await dashboard()}catch(e){showError(e)}})}catch(e){showError(e)}})();
