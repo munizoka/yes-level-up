@@ -1,5 +1,5 @@
 import { firebaseConfig } from './firebase-config.js';
-import { BANK, FACES, PACKS, PACK_LABELS, bankFor, LEVEL_NAMES, packsFor, levelForPack } from './questions.js?v=19';
+import { BANK, FACES, PACKS, PACK_LABELS, bankFor, LEVEL_NAMES, packsFor, levelForPack } from './questions.js?v=20';
 export {BANK,FACES,PACKS,PACK_LABELS,bankFor,LEVEL_NAMES,packsFor,levelForPack};
 export const app=document.getElementById('app');
 export const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -25,7 +25,7 @@ export const cardPrompt=(q,selected='',disabled=false,answered=false)=>{
 export const wordCardsForm=(q,formId,fieldId,selected='',disabled=false)=>{
  if(!q.wordCards)return '';
  const off=disabled?' disabled':'';
- return '<form id="'+formId+'" class="stack word-form" data-word-form data-locked="'+(disabled?'true':'false')+'"><div class="writing-hint"><span class="writing-hint-label">Hint</span><span>'+esc(q.hint)+'</span></div><p class="word-instruction"><span class="word-mouse-instruction">Drag a card into the blank.</span><span class="word-touch-instruction">Drag or tap a card.</span></p><div class="word-bank" aria-label="Word cards">'+q.wordCards.map(word=>'<button type="button" class="word-card'+(word===selected?' selected':'')+'" data-word-card="'+esc(word)+'" aria-pressed="'+(word===selected)+'"'+off+'>'+esc(word)+'</button>').join('')+'</div><input type="hidden" id="'+fieldId+'" value="'+esc(selected)+'" data-word-input><button class="btn" data-action="submit-text" data-word-check type="submit"'+(disabled||!selected?' disabled':'')+'>Check answer</button></form>';
+ return '<form id="'+formId+'" class="stack word-form" data-word-form data-locked="'+(disabled?'true':'false')+'"><div class="word-bank" aria-label="Word cards">'+q.wordCards.map(word=>'<button type="button" class="word-card'+(word===selected?' selected':'')+'" data-word-card="'+esc(word)+'" aria-pressed="'+(word===selected)+'"'+off+'>'+esc(word)+'</button>').join('')+'</div><input type="hidden" id="'+fieldId+'" value="'+esc(selected)+'" data-word-input><button class="btn" data-action="submit-text" data-word-check type="submit"'+(disabled||!selected?' disabled':'')+'>Check answer</button></form>';
 };
 function installWordCards(root){
  let drag=null,suppressed=null,pointerType='';
