@@ -1,8 +1,10 @@
-# YES! Level Up — Beta multiplayer v0.3
+# YES! Level Up — Finders 1 v0.4
 
 ## O que está pronto
 - Duas páginas: `index.html` (aluno) e `professor.html` (professor).
-- Piloto de Finders 1: 10 questões objetivas e 2 quebra-gelos.
+- Finders 1: três rodadas novas (36 desafios no total), cada uma com 10 questões objetivas e 2 quebra-gelos. O piloto original permanece disponível para compatibilidade.
+- Revisão individual e resumo da turma ao concluir cada rodada.
+- Para liberar as novas rodadas, publique o arquivo atualizado `database.rules.json` no Realtime Database; as salas antigas continuam válidas.
 - Classic: professor controla a rodada. Race: cada aluno avança sozinho.
 - QR Code real com o endereço da sala. Geração local, sem serviço externo de QR Code.
 - Apelidos chegam a uma área privada; nada é publicado até aprovação. Alunos veem um apelido genérico por padrão.
@@ -30,7 +32,7 @@ A configuração pública do Firebase não substitui as regras de segurança. N�
 O plano Spark tem limites de uso. Não habilite o Blaze para este piloto. Encerrar e excluir a sala remove os dados do jogo em tempo real e o índice do professor; nenhuma informação nominal fica no banco do jogo. Caso a internet caia, aguarde a confirmação do encerramento. A limpeza de salas esquecidas ocorre no próximo acesso ao painel (sem serviços agendados). Se houver muitas turmas simultâneas, monitore o limite de conexões do plano gratuito.
 
 ### Antes de usar com uma turma
-A configuração ainda está vazia e o app ainda não foi testado contra um banco Firebase real. Valide com duas sessões independentes:
+O piloto já foi executado em um celular. Para validar a atualização e todas as funções, use duas sessões independentes:
 - professor entra, cria uma sala, QR abre a página do aluno;
 - aluno entra, apelido original só aparece no painel privado;
 - aprovar, ocultar e renomear são refletidos no ranking;

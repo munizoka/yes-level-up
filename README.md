@@ -2,7 +2,7 @@
 
 Minigame de revisão e integração de turma, com páginas separadas para professor e aluno.
 
-Piloto: Finders 1. Multiplayer via Firebase Realtime Database. Protótipo independente, em teste.
+Finders 1: três rodadas de 12 desafios, multiplayer via Firebase Realtime Database e treino local. O piloto original permanece disponível. Para liberar as novas rodadas, publique `database.rules.json` no console Firebase.
 
 - `index.html`: entrada dos alunos.
 - `professor.html`: painel de administração autenticado.

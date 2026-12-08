@@ -1,6 +1,6 @@
 import { firebaseConfig } from './firebase-config.js';
-import { BANK, FACES } from './questions.js';
-export {BANK,FACES};
+import { BANK, FACES, PACKS, PACK_LABELS, bankFor } from './questions.js?v=4';
+export {BANK,FACES,PACKS,PACK_LABELS,bankFor};
 export const app=document.getElementById('app');
 export const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const render=h=>app.innerHTML='<div class="screen">'+h+'</div>';
@@ -11,7 +11,7 @@ export const val=id=>byId(id)?.value?.trim()||'';
 export const codeCheck=s=>/^[A-Z2-9]{8}$/.test(s);
 export const safeFace=f=>FACES.includes(f)?f:'🐱';
 export const normalizeCode=s=>s.toUpperCase().replace(/[^A-Z2-9]/g,'').slice(0,8);
-export const resultsFrom=answers=>{let points=0,correct=0,streak=0,best=0,answered=0;for(let i=0;i<BANK.length;i++){const a=answers?.[i];if(a===undefined){streak=0;continue}answered++;if(BANK[i].type==='social')continue;if(a===BANK[i].answer){streak++;best=Math.max(best,streak);correct++;points+=100+Math.min(50,(streak-1)*10)}else streak=0}return {points,correct,best,answered}};
+export const resultsFrom=(answers,bank=BANK)=>{let points=0,correct=0,streak=0,best=0,answered=0;for(let i=0;i<bank.length;i++){const a=answers?.[i];if(a===undefined){streak=0;continue}answered++;if(bank[i].type==='social')continue;if(a===bank[i].answer){streak++;best=Math.max(best,streak);correct++;points+=100+Math.min(50,(streak-1)*10)}else streak=0}return {points,correct,best,answered}};
 export const rankings=(roster={},scores={})=>Object.entries(roster).filter(([,p])=>p.status!=='removed').map(([id,p])=>({id,name:p.name,face:safeFace(p.face),points:scores[id]?.points||0,answered:scores[id]?.answered||0})).sort((a,b)=>b.points-a.points||b.answered-a.answered||a.name.localeCompare(b.name));
 export const rankHTML=(roster,scores,me)=>rankings(roster,scores).map((p,i)=>'<div class="rank '+(p.id===me?'me':'')+'"><strong>#'+(i+1)+'</strong><span class="face">'+p.face+'</span><span class="wide">'+esc(p.name)+'</span><span class="points">'+p.points+' XP</span></div>').join('')||'<p class="muted">Nenhum participante ainda.</p>';
 export function shuffled(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
