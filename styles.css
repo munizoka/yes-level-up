@@ -31,3 +31,36 @@ footer{color:#6b6b6b}
 .qr{background:white;border:1px solid #ddd;border-radius:14px;padding:15px;display:inline-flex;align-self:center;max-width:100%;flex-direction:column;align-items:center;gap:8px}.qr canvas,.qr img{width:220px!important;height:220px!important;max-width:100%}.connection{font-size:12px;color:#585e6c}.notice-error{color:#9d1d29;background:#ffe9eb;padding:12px;border-radius:12px}.wide{overflow-wrap:anywhere}.loading{opacity:.65}.teacher-grid{display:grid;gap:14px;grid-template-columns:1fr 1fr}@media(max-width:680px){.teacher-grid{grid-template-columns:1fr}}
 .mod-player.review-wrong,.player.review-wrong{background:#fff0f1;border-color:#efb6ba}
 .answer-pending button[data-choice]:disabled,.answer-pending button[data-letter]:disabled,.answer-pending button[data-slot]:disabled,.answer-pending button[data-action="check"]:disabled{opacity:1;cursor:wait}
+
+/* Classroom presentation: larger controls, no roster or QR code. */
+body.board-mode header{max-width:1600px;padding:12px clamp(15px,3vw,36px)}
+body.board-mode main{max-width:1600px;padding:8px clamp(14px,3vw,36px) 22px}
+body.board-mode footer{display:none}
+.board{gap:clamp(10px,1.4vh,18px)}
+.board-toolbar,.board-progress,.board-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.board-toolbar .btn,.board-foot .btn{width:auto;font-size:clamp(13px,1.1vw,18px);min-height:42px}
+.board-toolbar .pill,.board-progress .pill{font-size:clamp(12px,1.1vw,18px)}
+.board-progress{font-weight:750;font-size:clamp(16px,1.5vw,23px)}
+.board .progress{height:13px}
+.board-question{padding:clamp(18px,2.2vw,34px);gap:clamp(12px,1.4vh,20px)}
+.board .question{text-align:center}
+.board .question .eyebrow{font-size:clamp(14px,1.4vw,22px)}
+.board .visual{font-size:clamp(54px,8vh,105px);margin:3px 0 8px}
+.board h1.board-prompt{font-size:clamp(29px,3.3vw,60px);letter-spacing:-.035em;line-height:1.15;margin:0;overflow-wrap:anywhere}
+.board-choices{gap:clamp(12px,1.5vw,24px)}
+.board .choice{font-size:clamp(21px,2.35vw,42px);min-height:clamp(76px,11vh,128px);padding:16px 18px;line-height:1.2}
+.board .choice:disabled,.board .slot:disabled{opacity:1}
+.board .slot,.board .letter{width:clamp(43px,5vw,82px);height:clamp(52px,8vh,86px);font-size:clamp(24px,3vw,47px)}
+.board .lettertray,.board .slots{gap:clamp(7px,1vw,13px)}
+.board .feedback{font-size:clamp(18px,1.9vw,32px);padding:12px 18px;text-align:center}
+.board-next .btn,.board-question>.btn{font-size:clamp(20px,2vw,32px);min-height:clamp(60px,8vh,90px)}
+.board-hint{text-align:center;font-size:clamp(15px,1.4vw,23px)}
+.board-finished{text-align:center;display:grid;gap:12px}
+.board-finished h1{font-size:clamp(34px,4vw,74px)}
+.board-score{font-weight:900;color:#c9222b;font-size:clamp(44px,6vw,100px)}
+.board-finished .stat{padding:clamp(10px,2vw,24px)}
+.board-finished .stat b{font-size:clamp(26px,3vw,50px)}
+.board-finished .stat span{font-size:clamp(13px,1.5vw,23px)}
+.board-foot .connection{font-size:14px}
+@media(max-width:550px){.board-toolbar,.board-progress{gap:8px}.board .choice{font-size:19px;padding:12px 8px}.board-toolbar .btn{font-size:12px}}
+@media(min-width:900px) and (max-height:800px){.board-mode header{padding-top:6px;padding-bottom:6px}.board-question{padding:14px 24px;gap:10px}.board h1.board-prompt{font-size:clamp(28px,3vw,50px)}.board .visual{font-size:clamp(44px,7vh,80px)}.board .choice{min-height:72px;padding:12px}.board-next .btn{min-height:52px}.board .feedback{padding:8px 12px}}

@@ -1,0 +1,45 @@
+import {esc,bankFor,shuffled,resultsFrom,PACK_LABELS} from './common.js?v=4';
+
+// No student data or extra database schema: only temporary class answers in this tab.
+export function activePlayers(room){return Object.values(room?.public?.roster||{}).filter(p=>p.status!=='removed')}
+export function pendingRequests(room){return Object.keys(room?.requests||{}).some(id=>!room?.public?.roster?.[id])}
+export function canStartBoard(room){return !!room&&room.public?.status==='lobby'&&!activePlayers(room).length&&!pendingRequests(room)}
+export function isBoardRoom(room,marked=false){
+ if(!room||!['running','finished'].includes(room.public?.status)||activePlayers(room).length||pendingRequests(room))return false;
+ return marked||(room.public.mode==='classic'&&!Object.keys(room.public.roster||{}).length&&!Object.keys(room.requests||{}).length);
+}
+export class BoardGame{
+ constructor(uid,code,pack,storage=sessionStorage){
+  this.key='yesBoard:'+uid+':'+code;this.pack=pack||'legacy';this.storage=storage;this.bank=bankFor(pack);this.answers={};this.marked=false;this.index=-1;this.tiles=[];this.options=[];this.letters=[];
+  try{const saved=JSON.parse(storage.getItem(this.key)||'null');if(saved?.pack===this.pack&&saved.marked===true){this.marked=true;for(const [i,a] of Object.entries(saved.answers||{})){const q=this.bank[i];if(q&&typeof a==='string'&&(q.type==='letters'?a.length===q.answer.length&&[...a].sort().join('')===[...q.answer].sort().join(''):q.options.includes(a)))this.answers[i]=a}}}catch{}
+ }
+ save(){try{this.storage.setItem(this.key,JSON.stringify({marked:this.marked,pack:this.pack,answers:this.answers}))}catch{}}
+ activate(){this.marked=true;this.save()}
+ clear(){try{this.storage.removeItem(this.key)}catch{}this.marked=false;this.answers={}}
+ round(i){if(this.index!==i){this.index=i;const q=this.bank[i];this.options=q?.options?shuffled(q.options):[];this.letters=q?.letters?shuffled(q.letters):[];this.tiles=[]}return this.bank[i]}
+ answered(){return this.answers[this.index]!==undefined}
+ choose(i){const q=this.bank[this.index];if(this.answered()||!q?.options||!Number.isInteger(i)||i<0||i>=this.options.length)return false;this.answers[this.index]=this.options[i];this.save();return true}
+ letter(i){if(this.answered()||!Number.isInteger(i)||i<0||i>=this.letters.length||this.tiles.includes(i))return;this.tiles.push(i)}
+ remove(i){if(!this.answered()&&Number.isInteger(i)&&i>=0&&i<this.tiles.length)this.tiles.splice(i,1)}
+ check(){const q=this.bank[this.index];if(this.answered()||q?.type!=='letters'||this.tiles.length!==q.answer.length)return false;this.answers[this.index]=this.tiles.map(i=>this.letters[i]).join('');this.save();return true}
+}
+const button=(action,label,secondary=false,disabled=false)=>'<button class="btn '+(secondary?'secondary':'')+'" data-action="'+action+'" '+(disabled?'disabled':'')+'>'+label+'</button>';
+export function boardHTML(game,pub,online,busy=false){
+ const bank=game.bank,calc=resultsFrom(game.answers,bank);
+ const header='<div class="board-toolbar"><button class="btn secondary slim" data-action="dashboard">← Minhas salas</button><span class="pill">Quadro interativo · '+esc(pub.level)+'</span><button class="btn secondary slim" data-action="board-fullscreen">⛶ Tela cheia</button></div>';
+ const foot='<div class="board-foot"><div class="connection" id="connection">'+(online?'● Online · Firebase':'○ Reconectando ao Firebase…')+'</div><button class="btn secondary slim danger-text" data-action="close">Encerrar sala e excluir dados</button></div><div id="error" role="alert"></div>';
+ if(pub.status==='finished'){
+  return '<div class="board stack">'+header+'<section class="card board-finished"><div class="visual">🏆</div><div class="eyebrow">Game complete</div><h1>Well done, class!</h1><p class="board-score">'+calc.points+' XP</p><div class="stats"><div class="stat"><b>'+calc.correct+'/'+bank.filter(q=>q.type!=='social').length+'</b><span>Acertos</span></div><div class="stat"><b>'+calc.best+'</b><span>Melhor combo</span></div><div class="stat"><b>'+calc.answered+'/'+bank.length+'</b><span>Desafios</span></div></div><p class="muted">Parabéns, turma! Every little step counts.</p></section><section class="card stack"><h2>Revisão da turma</h2>'+bank.map((q,i)=>{let a=game.answers[i],wrong=a!==undefined&&q.type!=='social'&&a!==q.answer;return '<div class="mod-player'+(wrong?' review-wrong':'')+'"><strong>'+(a===undefined?'—':q.type==='social'?'💬':wrong?'💡':'✅')+' '+(i+1)+'. '+esc(q.prompt)+'</strong><div>Resposta da turma: '+esc(a??'Sem resposta')+'</div>'+(q.type==='social'?'<div>'+esc(q.tip)+'</div>':'<div>Resposta correta: <strong>'+esc(q.answer)+'</strong></div>')+'</div>'}).join('')+'</section>'+foot+'</div>';
+ }
+ const i=pub.current,q=game.round(i);if(!q)return '<section class="card stack"><h2>Desafio indisponível</h2>'+foot+'</section>';
+ const answer=game.answers[i],answered=answer!==undefined,social=q.type==='social',correct=answered&&!social&&answer===q.answer;
+ let options='';
+ if(q.type==='letters'){
+  const slots=answered?[...answer]:Array.from({length:q.answer.length},(_,k)=>game.tiles[k]!=null?game.letters[game.tiles[k]]:'·');
+  options='<div class="slots board-slots">'+slots.map((l,k)=>'<button class="slot '+(l!=='·'?'filled':'')+'" data-board-slot="'+k+'" '+(answered||l==='·'?'disabled':'')+'>'+esc(l)+'</button>').join('')+'</div>';
+  if(!answered)options+='<div class="lettertray board-lettertray">'+game.letters.map((l,k)=>'<button class="letter" data-board-letter="'+k+'" '+(game.tiles.includes(k)?'disabled':'')+'>'+esc(l)+'</button>').join('')+'</div>'+button('board-check','Check answer',false,game.tiles.length!==q.answer.length);
+ }else options='<div class="choices board-choices">'+game.options.map((o,k)=>'<button class="choice '+(answered&&!social&&o===q.answer?'good':answered&&!social&&o===answer?'bad':answered&&social&&o===answer?'good':'')+'" data-board-choice="'+k+'" '+(answered?'disabled':'')+'>'+esc(o)+'</button>').join('')+'</div>';
+ let feedback=answered?'<div class="feedback board-feedback '+(social?'neutral':correct?'':'error')+'">'+(social?esc(q.tip):correct?'🎉 Great job!':'💛 Keep going! Answer: '+esc(q.answer))+'</div>':'';
+ let next=answered?button('board-next',i===bank.length-1?'Finalizar partida':'Next challenge →',false,busy||!online):'<p class="board-hint muted">Converse com a turma e toque na resposta escolhida.</p>';
+ return '<div class="board stack">'+header+'<div class="board-progress"><span class="pill">'+esc(q.section)+'</span><span>Challenge '+(i+1)+' / '+bank.length+'</span><strong class="score">⚡ '+calc.points+' XP</strong></div><div class="progress"><div style="width:'+((i+1)/bank.length*100)+'%"></div></div><section class="card board-question stack"><div class="question"><div class="eyebrow">'+esc(social?'No wrong answers!':q.skill)+'</div><div class="visual">'+esc(q.visual)+'</div><h1 class="board-prompt">'+esc(q.prompt)+'</h1></div>'+options+feedback+'<div class="board-next">'+next+'</div></section>'+foot+'</div>';
+}
