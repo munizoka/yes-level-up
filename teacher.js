@@ -1,5 +1,5 @@
-import {app,esc,render,message,btn,val,byId,codeCheck,bankFor,PACK_LABELS,LEVEL_NAMES,packsFor,levelForPack,isCorrect,safeFace,resultsFrom,rankHTML,rankings,showError,connect,statusLabel,errBox,connectLabel} from './common.js?v=8';
-import {BoardGame,boardHTML,activePlayers,pendingRequests,canStartBoard,isBoardRoom} from './board.js?v=9';
+import {app,esc,render,message,btn,val,byId,codeCheck,bankFor,PACK_LABELS,LEVEL_NAMES,packsFor,levelForPack,isCorrect,safeFace,resultsFrom,rankHTML,rankings,showError,connect,statusLabel,errBox,connectLabel} from './common.js?v=10';
+import {BoardGame,boardHTML,activePlayers,pendingRequests,canStartBoard,isBoardRoom} from './board.js?v=10';
 const bank=()=>bankFor(room?.public?.pack);
 let boardGame=null,boardBusy=false,boardLastHTML=null,boardTimerInterval=null;
 function getBoard(){if(!boardGame||boardGame.key!=='yesBoard:'+me.uid+':'+code||boardGame.pack!==(room?.public?.pack||'legacy'))boardGame=new BoardGame(me.uid,code,room?.public?.pack);return boardGame}

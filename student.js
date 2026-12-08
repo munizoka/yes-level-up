@@ -1,4 +1,4 @@
-import {app,esc,message,btn,val,byId,codeCheck,normalizeCode,bankFor,FACES,safeFace,resultsFrom,isCorrect,answerLabel,cleanText,validText,rankHTML,shuffled,showError,connect,errBox,connectLabel} from './common.js?v=8';
+import {app,esc,message,btn,val,byId,codeCheck,normalizeCode,bankFor,FACES,safeFace,resultsFrom,isCorrect,answerLabel,cleanText,validText,rankHTML,shuffled,showError,connect,errBox,connectLabel} from './common.js?v=10';
 // Preserve the screen and ignore snapshots that do not change its content.
 let lastHTML=null,lastScreen=null;
 function render(h){let screen=app.firstElementChild;if(screen!==lastScreen||!screen?.classList.contains('screen')){app.innerHTML='<div class="screen"></div>';screen=app.firstElementChild;lastHTML=null}if(h!==lastHTML){screen.innerHTML=h;lastHTML=h}lastScreen=screen;}
