@@ -1,5 +1,5 @@
 import { firebaseConfig } from './firebase-config.js';
-import { BANK, FACES, PACKS, PACK_LABELS, bankFor, LEVEL_NAMES, packsFor, levelForPack } from './questions.js?v=10';
+import { BANK, FACES, PACKS, PACK_LABELS, bankFor, LEVEL_NAMES, packsFor, levelForPack } from './questions.js?v=11';
 export {BANK,FACES,PACKS,PACK_LABELS,bankFor,LEVEL_NAMES,packsFor,levelForPack};
 export const app=document.getElementById('app');
 export const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -31,3 +31,15 @@ export async function connect(){
 export function statusLabel(v){return ({lobby:'Aguardando alunos',running:'Em andamento',finished:'Finalizada'})[v]||'Desconhecido'}
 export const errBox='<div id="error" role="alert"></div>';
 export const connectLabel='<div class="connection" id="connection">Conectando…</div>';
+
+// Same scoring formula and stored score fields; display individual rewards locally.
+export function streakAt(answers,bank,i=bank.length-1){let streak=0;for(let k=0;k<=i;k++){const q=bank[k],a=answers[k];if(a===undefined){streak=0;continue}if(q.type==='social')continue;streak=isCorrect(q,a)?streak+1:0}return streak}
+export function rewardAt(answers,bank,i){const q=bank[i];if(!q||q.type==='social'||!isCorrect(q,answers[i]))return 0;return 100+Math.min(50,Math.max(0,streakAt(answers,bank,i)-1)*10)}
+export const rewardHTML=(answers,bank,i)=>{const reward=rewardAt(answers,bank,i);return reward?'<span class="reward-chip">+'+reward+' XP</span>':''};
+export const comboHTML=(answers,bank,i)=>{const streak=streakAt(answers,bank,i);return '<span class="combo-chip'+(streak>=3?' hot':'')+'">🔥 '+streak+' combo</span>'};
+export const choiceLabel=(i,option)=>'<span class="choice-key" aria-hidden="true">'+String.fromCharCode(65+i)+'</span><span class="choice-text">'+esc(option)+'</span>';
+export function podiumHTML(roster,scores,me){
+ const top=rankings(roster,scores).filter(p=>p.answered>0).slice(0,3);if(top.length<2)return '';
+ return '<div class="podium" aria-label="Top players">'+top.map((p,i)=>'<div class="podium-place place-'+(i+1)+(me===p.id?' podium-me':'')+'"><span class="podium-medal">'+['🥇','🥈','🥉'][i]+'</span><span class="podium-avatar">'+p.face+'</span><strong>'+esc(p.name)+'</strong><span class="podium-xp">'+p.points+' XP</span></div>').join('')+'</div>'
+}
+export function accuracyHTML(correct,total){const pct=total?Math.round(correct/total*100):0;return '<div class="accuracy"><div class="row between"><span>Accuracy</span><strong>'+pct+'%</strong></div><div class="accuracy-track" role="progressbar" aria-label="Accuracy" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><div style="width:'+pct+'%"></div></div></div>'}

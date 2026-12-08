@@ -96,3 +96,39 @@ body.board-mode footer{display:none}
 .board-timed-question .visual{min-height:calc(clamp(68px,8vw,120px) - 18px)}
 @media(max-width:550px){.board-timed-question .visual{min-height:48px}}
 @media(min-width:900px) and (max-height:800px){.board-timed-question .visual{min-height:calc(clamp(65px,7vw,90px) - 14px)}}
+
+/* Level Up polish: subtle feedback, large readable answer markers and local sound controls. */
+header .sound-toggle{margin-left:auto;flex-shrink:0;background:#fff;border:1px solid #e4d4d7;color:#3d3d42;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:750;box-shadow:0 2px 0 #ddd}
+header .tag{flex-shrink:0}
+header .sound-toggle[aria-pressed="false"]{color:#6e727c;background:#f5f5f5}
+.score-group{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.combo-chip,.reward-chip{display:inline-flex;align-items:center;white-space:nowrap;border-radius:999px;font-size:.76em;font-weight:850;padding:5px 10px;background:#fff4e6;color:#8b480f;border:1px solid #f0d7ac}
+.combo-chip.hot{background:#ffebd3;color:#a3450c;border-color:#ebb768}
+.reward-chip{background:#e9faef;color:#17643a;border-color:#a9e8c0;margin-left:.35em}
+.choice:has(.choice-key){display:flex;align-items:center;gap:10px;text-align:left;padding:14px 12px;min-width:0}
+.choice-key{width:29px;height:29px;display:grid;place-items:center;flex:0 0 auto;border-radius:9px;background:#e9e9ea;color:#56565d;font-size:14px;font-weight:900}
+.choice-text{flex:1;min-width:0;text-align:center;overflow-wrap:anywhere}
+.choice.good .choice-key{color:#fff;background:#23824b}
+.choice.bad .choice-key{color:#fff;background:#c72536}
+.board .choice:has(.choice-key){padding:clamp(12px,1.3vw,20px);gap:clamp(10px,1.1vw,20px)}
+.board .choice-key{width:clamp(34px,3vw,52px);height:clamp(34px,3vw,52px);font-size:clamp(18px,1.6vw,27px);border-radius:12px}
+.timer-controls{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.timer-controls .btn{min-height:36px;font-size:clamp(12px,1.2vw,17px);padding:6px 14px}
+.board-timer[data-state="paused"]{--timer-color:#747680}
+.result-hero{border-top:4px solid #ed2939;background:linear-gradient(135deg,#fff 15%,#fff5f5 100%)}
+.accuracy{display:grid;gap:8px;text-align:left;margin:12px auto 0;width:min(100%,520px);font-weight:750;color:#51515a;font-size:14px}
+.accuracy-track{height:10px;border-radius:999px;overflow:hidden;background:#f0e5e6}
+.accuracy-track>div{height:100%;border-radius:999px;background:linear-gradient(90deg,#ed2939,#c71f30);transition:width .2s ease}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:8px;margin:10px 0 2px}
+.podium-place{min-width:0;display:grid;justify-items:center;text-align:center;gap:5px;padding:12px 4px;border:1px solid #e6e1df;border-radius:14px;background:#f8f8f8}
+.podium-place strong{max-width:100%;overflow-wrap:anywhere;font-size:clamp(13px,3vw,17px)}
+.place-1{grid-column:2;grid-row:1;background:#fffae9;border-color:#eacb8e;padding-top:23px}
+.place-2{grid-column:1;grid-row:1;background:#f5f6f9}.place-3{grid-column:3;grid-row:1;background:#fff4ee}
+.podium-medal{font-size:25px}.podium-avatar{font-size:32px}.podium-xp{font-weight:900;color:#c9222b;font-size:13px}
+.podium-me{outline:2px solid #ed2939;outline-offset:1px}
+.celebration{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1000}
+.celebration i{position:absolute;top:-18px;left:var(--x);width:9px;height:15px;border-radius:2px;background:var(--piece);animation:yes-confetti 1.75s var(--delay) ease-in both}
+@keyframes yes-confetti{from{transform:translate3d(0,-8vh,0) rotate(var(--rot));opacity:1}to{transform:translate3d(18px,106vh,0) rotate(calc(var(--rot) + 420deg));opacity:0}}
+@media(max-width:550px){header{gap:6px}header .sound-toggle{padding:6px 8px;font-size:10px}header .brand{gap:5px}.choice:has(.choice-key){gap:5px;padding:10px 7px}.choice-key{width:23px;height:23px;font-size:12px}.combo-chip{padding:4px 7px}.board-progress{gap:5px}.podium{gap:5px}}
+@media(prefers-reduced-motion:reduce){.celebration{display:none}.accuracy-track>div{transition:none}}
+header .brand{order:1}header .sound-toggle{order:2}header .tag{order:3}
