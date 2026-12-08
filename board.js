@@ -1,4 +1,4 @@
-import {cardPrompt,wordCardsForm,writingHint,esc,bankFor,shuffled,resultsFrom,PACK_LABELS,isCorrect,answerLabel,validText,cleanText,comboHTML,rewardHTML,choiceLabel,accuracyHTML} from './common.js?v=18';
+import {cardPrompt,wordCardsForm,writingHint,esc,bankFor,shuffled,resultsFrom,PACK_LABELS,isCorrect,answerLabel,validText,cleanText,comboHTML,rewardHTML,choiceLabel,accuracyHTML} from './common.js?v=19';
 
 // No student data or extra database schema: only temporary class answers in this tab.
 export function activePlayers(room){return Object.values(room?.public?.roster||{}).filter(p=>p.status!=='removed')}

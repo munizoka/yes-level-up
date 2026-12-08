@@ -1,5 +1,5 @@
 import { firebaseConfig } from './firebase-config.js';
-import { BANK, FACES, PACKS, PACK_LABELS, bankFor, LEVEL_NAMES, packsFor, levelForPack } from './questions.js?v=18';
+import { BANK, FACES, PACKS, PACK_LABELS, bankFor, LEVEL_NAMES, packsFor, levelForPack } from './questions.js?v=19';
 export {BANK,FACES,PACKS,PACK_LABELS,bankFor,LEVEL_NAMES,packsFor,levelForPack};
 export const app=document.getElementById('app');
 export const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -25,11 +25,16 @@ export const cardPrompt=(q,selected='',disabled=false,answered=false)=>{
 export const wordCardsForm=(q,formId,fieldId,selected='',disabled=false)=>{
  if(!q.wordCards)return '';
  const off=disabled?' disabled':'';
- return '<form id="'+formId+'" class="stack word-form" data-word-form data-locked="'+(disabled?'true':'false')+'"><div class="writing-hint"><span class="writing-hint-label">Hint</span><span>'+esc(q.hint)+'</span></div><p class="word-instruction">Drag or tap a card to complete the answer.</p><div class="word-bank" aria-label="Word cards">'+q.wordCards.map(word=>'<button type="button" class="word-card'+(word===selected?' selected':'')+'" data-word-card="'+esc(word)+'" aria-pressed="'+(word===selected)+'"'+off+'>'+esc(word)+'</button>').join('')+'</div><input type="hidden" id="'+fieldId+'" value="'+esc(selected)+'" data-word-input><button class="btn" data-action="submit-text" data-word-check type="submit"'+(disabled||!selected?' disabled':'')+'>Check answer</button></form>';
+ return '<form id="'+formId+'" class="stack word-form" data-word-form data-locked="'+(disabled?'true':'false')+'"><div class="writing-hint"><span class="writing-hint-label">Hint</span><span>'+esc(q.hint)+'</span></div><p class="word-instruction"><span class="word-mouse-instruction">Drag a card into the blank.</span><span class="word-touch-instruction">Drag or tap a card.</span></p><div class="word-bank" aria-label="Word cards">'+q.wordCards.map(word=>'<button type="button" class="word-card'+(word===selected?' selected':'')+'" data-word-card="'+esc(word)+'" aria-pressed="'+(word===selected)+'"'+off+'>'+esc(word)+'</button>').join('')+'</div><input type="hidden" id="'+fieldId+'" value="'+esc(selected)+'" data-word-input><button class="btn" data-action="submit-text" data-word-check type="submit"'+(disabled||!selected?' disabled':'')+'>Check answer</button></form>';
 };
 function installWordCards(root){
- let drag=null,suppressed=null;
- const cleanup=()=>{if(!drag)return;drag.ghost?.remove();drag.gap?.classList.remove('drop-ready');drag.card.classList.remove('dragging');drag=null};
+ let drag=null,suppressed=null,pointerType='';
+ const cleanup=()=>{
+  if(!drag)return;
+  const d=drag;drag=null;d.ghost?.remove();d.gap?.classList.remove('drop-ready');d.card.classList.remove('dragging');
+  document.documentElement.classList.remove('word-grabbing');
+  try{if(d.card.hasPointerCapture(d.id))d.card.releasePointerCapture(d.id)}catch{}
+ };
  const pick=(card,value)=>{
   const section=card.closest('section'),form=section?.querySelector('[data-word-form]'),gap=section?.querySelector('[data-word-gap]'),input=form?.querySelector('[data-word-input]'),check=form?.querySelector('[data-word-check]');
   if(!form||form.dataset.locked==='true'||!gap||gap.disabled||!input||!check)return;
@@ -38,34 +43,54 @@ function installWordCards(root){
   for(const b of form.querySelectorAll('[data-word-card]')){const on=b.dataset.wordCard===value;b.classList.toggle('selected',on);b.setAttribute('aria-pressed',String(on))}
   check.disabled=!value;input.dispatchEvent(new Event('input',{bubbles:true}));
  };
+ const position=(d,e)=>{d.ghost.style.left=(e.clientX-d.offsetX)+'px';d.ghost.style.top=(e.clientY-d.offsetY)+'px'};
+ const lift=(d,e)=>{
+  if(d.ghost)return;
+  const ghost=d.card.cloneNode(true),style=getComputedStyle(d.card);
+  ghost.className='word-drag-ghost';ghost.removeAttribute('data-word-card');ghost.setAttribute('aria-hidden','true');ghost.tabIndex=-1;ghost.disabled=true;
+  Object.assign(ghost.style,{width:d.width+'px',height:d.height+'px',fontSize:style.fontSize,fontFamily:style.fontFamily,fontWeight:style.fontWeight,lineHeight:style.lineHeight,padding:style.padding,boxSizing:'border-box'});
+  d.ghost=ghost;position(d,e);(document.fullscreenElement||document.body).append(ghost);
+  d.card.classList.add('dragging');document.documentElement.classList.add('word-grabbing');
+ };
  root.addEventListener('click',e=>{
   const b=e.target.closest('[data-word-card],[data-word-gap]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();
   if(b.disabled)return;
-  if(suppressed?.card===b&&Date.now()-suppressed.time<600){suppressed=null;return}
+  if(suppressed?.card===b&&e.detail!==0&&Date.now()-suppressed.time<700){suppressed=null;return}
+  // Mouse users must drop the card. Tap and keyboard are accessibility alternatives.
+  if(b.hasAttribute('data-word-card')&&e.detail!==0&&(e.pointerType||pointerType||'mouse')==='mouse')return;
   pick(b,b.hasAttribute('data-word-card')?b.dataset.wordCard:'');
  },true);
  root.addEventListener('pointerdown',e=>{
   const card=e.target.closest('[data-word-card]');if(!card||card.disabled||!e.isPrimary||e.button!==0)return;
-  cleanup();suppressed=null;drag={card,id:e.pointerId,x:e.clientX,y:e.clientY,ghost:null,gap:card.closest('section')?.querySelector('[data-word-gap]')};
+  cleanup();suppressed=null;pointerType=e.pointerType||'mouse';
+  const r=card.getBoundingClientRect();
+  drag={card,id:e.pointerId,x:e.clientX,y:e.clientY,offsetX:e.clientX-r.left,offsetY:e.clientY-r.top,width:r.width,height:r.height,ghost:null,gap:card.closest('section')?.querySelector('[data-word-gap]')};
   try{card.setPointerCapture(e.pointerId)}catch{}
+  // The mouse grabs immediately, without requiring a click or a movement threshold.
+  if(pointerType==='mouse'){e.preventDefault();lift(drag,e)}
  });
- root.addEventListener('pointermove',e=>{
+ document.addEventListener('pointermove',e=>{
   if(!drag||e.pointerId!==drag.id)return;
   if(!drag.card.isConnected||drag.card.disabled){cleanup();return}
-  if(!drag.ghost&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return;
-  if(!drag.ghost){drag.ghost=drag.card.cloneNode(true);drag.ghost.className='word-drag-ghost';drag.ghost.removeAttribute('data-word-card');drag.ghost.disabled=true;drag.ghost.setAttribute('aria-hidden','true');document.body.append(drag.ghost);drag.card.classList.add('dragging')}
-  e.preventDefault();drag.ghost.style.left=e.clientX+'px';drag.ghost.style.top=e.clientY+'px';
+  if(!drag.ghost&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<7)return;
+  if(!drag.ghost)lift(drag,e);
+  e.preventDefault();position(drag,e);
   const over=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-word-gap]');drag.gap?.classList.toggle('drop-ready',over===drag.gap&&!over?.disabled);
  },{passive:false});
- root.addEventListener('pointerup',e=>{
+ document.addEventListener('pointerup',e=>{
   if(!drag||e.pointerId!==drag.id)return;
   const {card,ghost,gap}=drag;
-  if(ghost){const over=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-word-gap]');suppressed={card,time:Date.now()};if(over&&over===gap&&!over.disabled&&card.isConnected&&!card.disabled)pick(card,card.dataset.wordCard)}
+  if(ghost){
+   const over=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-word-gap]');
+   suppressed={card,time:Date.now()};
+   if(over&&over===gap&&!over.disabled&&card.isConnected&&!card.disabled)pick(card,card.dataset.wordCard);
+  }
   cleanup();
  });
- root.addEventListener('pointercancel',cleanup);
+ document.addEventListener('pointercancel',e=>{if(drag&&e.pointerId===drag.id)cleanup()});
  root.addEventListener('lostpointercapture',e=>{if(drag&&e.pointerId===drag.id)cleanup()});
- // Re-rendered questions must not retain an orphan drag ghost.
+ window.addEventListener('blur',cleanup);
+ root.addEventListener('keydown',e=>{if(e.key==='Escape'&&drag){e.preventDefault();cleanup()}});
  new MutationObserver(()=>{if(drag&&!drag.card.isConnected)cleanup()}).observe(root,{childList:true,subtree:true});
 }
 
